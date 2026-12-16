@@ -365,67 +365,30 @@ body {
 
 /* ===== BIO PAGE ===== */
 .bio-container {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 2rem;
-    align-items: start;
-    max-width: 900px;
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    max-width: 1000px;
     margin: 0 auto;
-    width: calc(100% - 4rem);
-}
-
-.bio-content {
-    min-width: 0;
+    padding: 0 2rem;
 }
 
 .profile-photo-placeholder {
-    display: flex;
-    justify-content: center;
     flex-shrink: 0;
+    display: flex;
 }
 
-.profile-photo-placeholder {
-    display: flex;
-    justify-content: center;
-    width: 300px;
-    height: 300px;
-}
-
-#profilePlaceholder,
-.placeholder-image {
-    min-width: 300px;
-    width: 300px;
-    height: 300px;
-    border-radius: 12px;
-    border: 3px solid var(--light-blue);
-    object-fit: cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--light-blue) 0%, var(--grey-2) 100%);
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 2.5rem;
-    font-weight: bold;
-    box-shadow: 0 8px 24px rgba(65, 234, 212, 0.2);
 .profile-photo-img {
     width: 300px;
     height: 300px;
     border-radius: 12px;
     border: 3px solid var(--light-blue);
     object-fit: cover;
-    display: block;
-}
 }
 
 .bio-content {
-    overflow: hidden;
-}
-
-.bio-content p {
-    color: var(--grey-1);
-    margin-bottom: 1rem;
-    line-height: 1.8;
-    font-size: 1rem;
+    flex: 1;
+    min-width: 0;
 }
 
 .bio-details {
@@ -482,14 +445,13 @@ body {
 
 @media (max-width: 768px) {
     .bio-container {
-        grid-template-columns: 1fr;
-        width: 100%;
-        padding: 0 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
     
     .profile-photo-placeholder {
-        justify-content: center;
-        margin-bottom: 1rem;
+        order: -1;
     }
 }
     
