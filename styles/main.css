@@ -567,6 +567,7 @@ body {
     bottom: 2rem;
     right: 2rem;
     z-index: 100;
+    display: none;  /* ← HIDE IT */
 }
 
 .admin-link a {

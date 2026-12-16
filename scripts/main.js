@@ -118,25 +118,104 @@ function openProjectDetail(project) {
     title.textContent = project.title;
     content.appendChild(title);
 
+    // IMAGE GALLERY CONTAINER
+    const imageContainer = document.createElement('div');
+    imageContainer.style.cssText = `
+        position: relative;
+        width: 100%;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+    `;
+
+    // Main image
     const image = document.createElement('img');
     image.className = 'modal-image';
     image.src = project.preview;
     image.alt = project.title;
     image.onerror = function() {
         this.style.background = 'linear-gradient(135deg, #41ead4 0%, #546a76 100%)';
-        this.style.display = 'flex';
-        this.style.alignItems = 'center';
-        this.style.justifyContent = 'center';
         this.innerHTML = getProjectEmoji(project.id);
         this.style.fontSize = '80px';
     };
-    content.appendChild(image);
+    imageContainer.appendChild(image);
 
+    // LEFT ARROW
+    const prevBtn = document.createElement('button');
+    prevBtn.innerHTML = '❮';
+    prevBtn.style.cssText = `
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(65, 234, 212, 0.8);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #0a0e14;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        z-index: 10;
+    `;
+    prevBtn.addEventListener('mouseover', () => prevBtn.style.background = 'rgba(65, 234, 212, 1)');
+    prevBtn.addEventListener('mouseout', () => prevBtn.style.background = 'rgba(65, 234, 212, 0.8)');
+    imageContainer.appendChild(prevBtn);
+
+    // RIGHT ARROW
+    const nextBtn = document.createElement('button');
+    nextBtn.innerHTML = '❯';
+    nextBtn.style.cssText = `
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(65, 234, 212, 0.8);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #0a0e14;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        z-index: 10;
+    `;
+    nextBtn.addEventListener('mouseover', () => nextBtn.style.background = 'rgba(65, 234, 212, 1)');
+    nextBtn.addEventListener('mouseout', () => nextBtn.style.background = 'rgba(65, 234, 212, 0.8)');
+    imageContainer.appendChild(nextBtn);
+
+    // IMAGE COUNTER
+    const counter = document.createElement('div');
+    counter.style.cssText = `
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: #41ead4;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    `;
+    counter.textContent = '1 / 1';
+    imageContainer.appendChild(counter);
+
+    content.appendChild(imageContainer);
+
+    // DESCRIPTION
     const description = document.createElement('p');
     description.className = 'modal-description';
     description.textContent = project.fullDescription || project.shortDescription;
     content.appendChild(description);
 
+    // SKILLS
     const skillsLabel = document.createElement('h3');
     skillsLabel.className = 'modal-skills-label';
     skillsLabel.textContent = 'Skills & Technologies';
@@ -155,12 +234,37 @@ function openProjectDetail(project) {
     modal.appendChild(content);
     document.body.appendChild(modal);
 
+    // ARROW NAVIGATION (placeholder for now - supports future multiple images)
+    let currentImageIndex = 0;
+    const images = [project.preview]; // Supports future expansion
+
+    const updateImage = () => {
+        image.src = images[currentImageIndex];
+        counter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        
+        // Hide arrows if only 1 image
+        prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
+        nextBtn.style.display = images.length > 1 ? 'flex' : 'none';
+    };
+
+    prevBtn.addEventListener('click', () => {
+        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+        updateImage();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        updateImage();
+    });
+
+    updateImage();
+
     // Close on outside click
     modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.remove();
     });
 
-    // Close on Escape key
+    // Close on Escape
     const closeOnEscape = (e) => {
         if (e.key === 'Escape') {
             modal.remove();
