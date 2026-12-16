@@ -397,14 +397,13 @@ body {
     font-weight: bold;
     box-shadow: 0 8px 24px rgba(65, 234, 212, 0.2);
 .profile-photo-img {
-    width: 300px;
-    height: 300px;
-    max-width: 300px;
-    max-height: 300px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 12px;
     border: 3px solid var(--light-blue);
-    object-fit: cover;
     display: block;
+    flex-shrink: 0;
 }
 }
 
@@ -474,16 +473,25 @@ body {
 }
 
 @media (max-width: 768px) {
-    .bio-container {
-        grid-template-columns: 1fr;
-    }
+.bio-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+}
     
     #profilePlaceholder,
     .profile-photo-placeholder {
-        width: 100%;
-        max-width: 300px;
-        margin: 0 auto;
-    }
+    display: flex;
+    justify-content: center;
+    width: 300px;
+    height: 300px;
+    max-width: 300px;
+    max-height: 300px;
+    overflow: hidden;
+}
     
     .bio-details {
         grid-template-columns: 1fr;
