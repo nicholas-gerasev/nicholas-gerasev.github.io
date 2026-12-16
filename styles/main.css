@@ -367,11 +367,11 @@ body {
 .bio-container {
     display: grid;
     grid-template-columns: 300px 1fr;
-    gap: 3rem;
+    gap: 2rem;
     align-items: start;
-    max-width: 1200px;
+    max-width: 100%;
     margin: 0 auto;
-    width: 100%;
+    padding: 0 2rem;
 }
 
 .profile-photo-placeholder {
@@ -409,8 +409,7 @@ body {
 }
 
 .bio-content {
-    flex: 1;
-    padding: 0 2rem;
+    overflow: hidden;
 }
 
 .bio-content p {
@@ -612,9 +611,13 @@ body {
         padding: 0.4rem 0.8rem;
     }
     
-    .main-content {
-        padding: 0 1rem 3rem 1rem;
-    }
+   .main-content {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem 4rem 2rem;
+    width: 100%;
+    flex: 1;
+}
     
     .modal-content {
         padding: 2rem;
