@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicholas Gerasev - Mechanical & Aerospace Engineering</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="name">
+                <span class="first-name">Nicholas</span>
+                <span class="last-name">Gerasev</span>
+            </h1>
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-page="projects">Projects</button>
+                <button class="nav-btn" data-page="bio">Bio</button>
+                <button class="nav-btn" data-page="work">Work Experience</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Projects Page -->
+            <section id="projects-page" class="page active">
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Bio Page -->
+            <section id="bio-page" class="page">
+                <div class="bio-container">
+                    <div class="profile-photo-placeholder">
+                        <div class="placeholder-image" id="profilePlaceholder"></div>
+                    </div>
+                    <div class="bio-content">
+                        <h2>About Me</h2>
+                        <p>Mechanical Engineer with a concentration in Aerospace Engineering from Boston University, graduated Cum Laude. Passionate about design innovation, advanced manufacturing, and embedded control systems. Experienced in rotary machinery, precision manufacturing, and autonomous systems.</p>
+                        
+                        <div class="bio-details">
+                            <div class="detail-item">
+                                <h3>Education</h3>
+                                <p>B.S. Mechanical Engineering (Aerospace Concentration)<br>
+                                <strong>Boston University</strong> — Cum Laude</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h3>GPA</h3>
+                                <p><strong>3.7 / 4.0</strong></p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h3>Current Focus</h3>
+                                <p>Advanced propulsion systems, precision manufacturing, embedded control, and tribology</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://linkedin.com" target="_blank" class="social-btn">🔗 LinkedIn</a>
+                            <a href="https://github.com" target="_blank" class="social-btn">💻 GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Experience Page -->
+            <section id="work-page" class="page">
+                <div class="work-container">
+                    <h2>Work Experience</h2>
+                    
+                    <div class="work-item">
+                        <h3>Manufacturing Engineering Intern</h3>
+                        <p class="company">[Company Name] | [Timeline]</p>
+                        <ul>
+                            <li>Designed and optimized manufacturing processes using CAD and simulation tools</li>
+                            <li>Conducted tolerance analysis and GD&T stackup for precision components</li>
+                            <li>Collaborated with cross-functional teams on product design and testing</li>
+                        </ul>
+                    </div>
+
+                    <div class="work-item">
+                        <h3>Design Engineering Intern</h3>
+                        <p class="company">[Company Name] | [Timeline]</p>
+                        <ul>
+                            <li>Developed CAD models and technical drawings for mechanical assemblies</li>
+                            <li>Performed FEA and thermal analysis on prototype designs</li>
+                            <li>Supported prototyping and testing phases with hands-on fabrication</li>
+                        </ul>
+                    </div>
+
+                    <div class="work-item">
+                        <h3>Machine Shop Lead</h3>
+                        <p class="company">Boston University EPIC Lab | Academic</p>
+                        <ul>
+                            <li>Trained students on CNC mills, lathes, and manual machining techniques</li>
+                            <li>Assisted with CAM programming and tool path optimization</li>
+                            <li>Maintained equipment and ensured shop safety compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Admin Editor Link -->
+        <div class="admin-link">
+            <a href="admin/editor.html" title="Edit Projects">📋</a>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

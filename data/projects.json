@@ -1,0 +1,81 @@
+{
+  "projects": [
+    {
+      "id": "point-to-point",
+      "title": "Point-to-Point Communication",
+      "preview": "projects/point-to-point/images/preview.jpg",
+      "hoverVideo": "projects/point-to-point/videos/demo.mp4",
+      "shortDescription": "Wireless laser-based communication device capable of sending 10,000 unique messages.",
+      "fullDescription": "A wireless light-based point-to-point communications device capable of sending 10,000 unique messages by laser. Features horizontal adjustment (±90° servo), vertical adjustment (±22.5° with 50:1 gear ratio), and suction cup mounting. Messages input via 0-9 ABCD *# keypad, transmitted via 5mW laser at 650nm using PWM. Receiver displays messages on I2C 16x2 LCD. Designed entirely in OnShape for rapid iteration and collaboration.",
+      "skills": ["Electronics", "Arduino", "Optical Systems", "CAD/OnShape"],
+      "order": 1,
+      "featured": true
+    },
+    {
+      "id": "auto-battleship",
+      "title": "Automatic Battleship Game",
+      "preview": "projects/auto-battleship/images/preview.jpg",
+      "hoverVideo": "projects/auto-battleship/videos/demo.mp4",
+      "shortDescription": "2.5-DOF automated form of Battleship with stepper motor control and pressure sensing.",
+      "fullDescription": "A 2.5 degree-of-freedom automated Battleship game where players input attack coordinates and the machine checks for hits/misses. Built with 1010 aluminum extrusion, stepper motors, GT2 timing belts, and laser-cut game board with 0.2\" holes spaced 0.8\" apart. Controlled via Arduino MKS Base 1.6 running GCode through Matlab, with pressure sensor integration for hit detection. End effector interacts with custom-designed ships. Matlab plots results with real-time hit/miss visualization.",
+      "skills": ["Mechanical Design", "Stepper Motors", "Arduino", "Matlab/GCode"],
+      "order": 2,
+      "featured": true
+    },
+    {
+      "id": "bling-box",
+      "title": "BlingBox - Automated Jewelry Storage",
+      "preview": "projects/bling-box/images/preview.jpg",
+      "hoverVideo": "projects/bling-box/videos/demo.mp4",
+      "shortDescription": "Pocket-sized jewelry storage box manufactured via automated CNC milling and robotic assembly.",
+      "fullDescription": "An automated manufacturing project solving the need for safe jewelry storage in machine shops. Designed to fit in most pockets with separate compartments for rings and other small jewelry. Manufactured using ADML (Automated Design and Manufacturing Lab) with CNC milling and robotic assembly. HDPE construction with press-fit assembly. Addressed manufacturability challenges including tool accessibility, vice jaw interference, and tolerance stacking. Reduced manufacturing cycle from 19 to 7 steps through pallet optimization.",
+      "skills": ["CNC Manufacturing", "CAD/Solidworks", "Robotic Assembly", "Manufacturing Engineering"],
+      "order": 3,
+      "featured": true
+    },
+    {
+      "id": "minecraft-redstone",
+      "title": "Minecraft Redstone (Lutron Award Winner)",
+      "preview": "projects/minecraft-redstone/images/preview.jpg",
+      "hoverVideo": "projects/minecraft-redstone/videos/demo.mp4",
+      "shortDescription": "Won Lutron Lighting Competition - real-world Minecraft redstone with modular lamp and piston components.",
+      "fullDescription": "Multidisciplinary project (ME, CS, EE) that won the Lutron Lighting Competition. Translated Minecraft redstone mechanics into physical components. Features a modular lamp with yellow-orange warm light filter and removable XT60 connectors, plus a servo-driven piston block. Lamp uses lever/torch switches to complete circuits. Piston uses microcontroller voltage sensing to control servo rotation. Split power system allows independent control of two inputs and two outputs (light and motion). Fully modular and expandable design philosophy.",
+      "skills": ["Electronics", "Microcontrollers", "LED/Lighting", "Mechanical Design"],
+      "order": 4,
+      "featured": false
+    },
+    {
+      "id": "mini-vtol",
+      "title": "Mini VTOL - Senior Design",
+      "preview": "projects/mini-vtol/images/preview.jpg",
+      "hoverVideo": "projects/mini-vtol/videos/demo.mp4",
+      "shortDescription": "Coaxial VTOL helicopter under 10g with <250cm³ volume, payload capability, and obstacle course control.",
+      "fullDescription": "Senior design project: compact VTOL vehicle under 10g weight, <250cm³ virtual box. Final weight: 9.50g. Payload requirement: 2.02g demonstrated capability. Final coaxial helicopter design (after single-rotor prototype analysis) achieved 90.01cm³ volume. Features removable LiPo battery, wireless remote or mobile device control, and robust 3-axis flight control. Completed all planned tests except final obstacle course. Successfully demonstrated payload capability and controlled flight performance. Design balanced 5 optimization criteria: weight, payload, size, control robustness, and mission time.",
+      "skills": ["Aerodynamics", "Controls", "Mechanical Design", "Manufacturing", "Testing"],
+      "order": 5,
+      "featured": true
+    },
+    {
+      "id": "drillouette",
+      "title": "Drillouette - Precision Drill Guide",
+      "preview": "projects/drillouette/images/preview.jpg",
+      "hoverVideo": "projects/drillouette/videos/demo.mp4",
+      "shortDescription": "Modular drill accessory that projects hole size/location preview using laser and drill bit shadow.",
+      "fullDescription": "Market-research-driven solution to precision hole alignment challenges in drilling operations. Double-chuck design mounts after existing drill chuck. Laser positioned inside secondary chuck behind the drill bit creates silhouette projection. Drill bit's shadow automatically sizes the preview based on clamping jaw position. Stainless steel components via powder metallurgy/machining, lightweight plastic parts via injection molding. 6 AA batteries power laser with on/off/brightness control. Minimal setup time and removable design prevents user inconvenience.",
+      "skills": ["Precision Engineering", "Laser Systems", "Manufacturing", "Product Design"],
+      "order": 6,
+      "featured": false
+    },
+    {
+      "id": "elmers-pump",
+      "title": "Elmer's Glue Rotary Vane Pump",
+      "preview": "projects/elmers-pump/images/preview.jpg",
+      "hoverVideo": "projects/elmers-pump/videos/demo.mp4",
+      "shortDescription": "Production-ready rotary vane pump for 5000-6000 cP aqueous glue at 1-7 atm, 10,000-hour duty.",
+      "fullDescription": "Complete tribology-driven design for Elmer's Glue-All production bottling (171 mL/s, 6-nozzle line). Flipped conventional vane pump architecture: internal cam track and integral pivot pins replace centrifugal/spring actuation at low 150 RPM. Split hydrostatic pressure channels reduce mean pin load 95% (152N→6.74N). Relief vane tips equalize slot pressures. 316 stainless investment-cast housing (52% stock savings), ductile compression-molded PEEK vanes, press/slip-fit dowel pins. Delivers 171 mL/s at 150 RPM with 1.06% initial leakage, 0.0026\" pin wear over 10,000 hours. Complete CAD assembly, GD&T drawings, BOM, tribology model included.",
+      "skills": ["Tribology", "Fluid Dynamics", "CAD/3D Design", "Manufacturing Planning", "FEA"],
+      "order": 7,
+      "featured": false
+    }
+  ]
+}
