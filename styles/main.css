@@ -389,6 +389,20 @@ body {
 .bio-content {
     flex: 1;
     min-width: 0;
+    color: var(--white);
+}
+
+.bio-content h2 {
+    font-size: 2rem;
+    color: var(--light-blue);
+    margin-bottom: 1.5rem;
+}
+
+.bio-content p {
+    color: var(--grey-1);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    font-size: 1rem;
 }
 
 .bio-details {
@@ -466,9 +480,30 @@ body {
     overflow: hidden;
 }
     
-    .bio-details {
-        grid-template-columns: 1fr;
-    }
+  .bio-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.detail-item {
+    background: rgba(65, 234, 212, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--light-blue);
+}
+
+.detail-item h3 {
+    color: var(--light-blue);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.detail-item p {
+    color: var(--white);
+    font-size: 0.95rem;
+}
 }
 
 /* ===== WORK EXPERIENCE PAGE ===== */
