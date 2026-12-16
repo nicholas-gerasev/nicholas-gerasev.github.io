@@ -133,7 +133,6 @@ function openProjectDetail(project) {
     // Main image
     const image = document.createElement('img');
     image.className = 'modal-image';
-    image.src = project.preview;
     image.alt = project.title;
     image.onerror = function() {
         this.style.background = 'linear-gradient(135deg, #41ead4 0%, #546a76 100%)';
@@ -204,7 +203,7 @@ function openProjectDetail(project) {
         font-size: 0.9rem;
         font-weight: 600;
     `;
-    counter.textContent = '1 / 1';
+    counter.textContent = 'Loading...';
     imageContainer.appendChild(counter);
 
     content.appendChild(imageContainer);
@@ -234,13 +233,62 @@ function openProjectDetail(project) {
     modal.appendChild(content);
     document.body.appendChild(modal);
 
-    // ARROW NAVIGATION (placeholder for now - supports future multiple images)
+    // AUTO-LOAD IMAGES FROM FOLDER
+    let images = [];
     let currentImageIndex = 0;
-    const images = [project.preview]; // Supports future expansion
+
+    async function loadImagesFromFolder() {
+        const folderPath = project.preview; // e.g., "projects/point-to-point/images/"
+        
+        // Try loading common image formats in sequence
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
+        const imageNames = [];
+        
+        // Try numbered format: 1.jpg, 2.jpg, 3.jpg, etc. OR preview.jpg, image-2.jpg, etc.
+        for (let i = 0; i < 20; i++) {
+            for (const ext of imageExtensions) {
+                const paths = [
+                    `${folderPath}${i}.${ext}`,
+                    `${folderPath}image-${i}.${ext}`,
+                    `${folderPath}${i.toString().padStart(2, '0')}.${ext}`,
+                ];
+                imageNames.push(...paths);
+            }
+        }
+        
+        // Also add preview as first image
+        const previewPaths = [
+            `${folderPath}preview.jpg`,
+            `${folderPath}preview.png`,
+            `${folderPath}1.jpg`,
+            `${folderPath}01.jpg`,
+        ];
+        
+        // Try to load each image
+        for (const imagePath of previewPaths.concat(imageNames)) {
+            try {
+                const response = await fetch(imagePath, { method: 'HEAD' });
+                if (response.ok) {
+                    images.push(imagePath);
+                }
+            } catch (e) {
+                // Image doesn't exist, continue
+            }
+        }
+        
+        // If no images found, use preview fallback
+        if (images.length === 0) {
+            images = [`${folderPath}preview.jpg`];
+        }
+        
+        updateImage();
+    }
 
     const updateImage = () => {
-        image.src = images[currentImageIndex];
-        counter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        if (images.length > 0) {
+            image.src = images[currentImageIndex];
+            counter.textContent = `${currentImageIndex + 1} / ${images.length}`;
+        }
         
         // Hide arrows if only 1 image
         prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
@@ -248,16 +296,21 @@ function openProjectDetail(project) {
     };
 
     prevBtn.addEventListener('click', () => {
-        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-        updateImage();
+        if (images.length > 0) {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateImage();
+        }
     });
 
     nextBtn.addEventListener('click', () => {
-        currentImageIndex = (currentImageIndex + 1) % images.length;
-        updateImage();
+        if (images.length > 0) {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateImage();
+        }
     });
 
-    updateImage();
+    // Load images from folder
+    loadImagesFromFolder();
 
     // Close on outside click
     modal.addEventListener('click', (e) => {
