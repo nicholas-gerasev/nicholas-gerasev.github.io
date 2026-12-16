@@ -1,6 +1,6 @@
 // Global state
 let projects = [];
-let currentPage = 'projects';
+let currentPage = 'bio';
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
