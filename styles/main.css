@@ -45,9 +45,10 @@ body {
 
 .name {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 900;              /* ← Make it heavier */
     margin-bottom: 2rem;
     letter-spacing: 2px;
+    font-family: 'Courier New', Courier, monospace;  /* ← Sharper font */
 }
 
 .first-name {
@@ -57,7 +58,7 @@ body {
 
 .last-name {
     color: var(--light-blue);
-    margin-left: 0.5rem;
+    margin-left: 0.08rem;          /* ← MUCH closer (was 0.5rem) */
     transition: var(--transition);
 }
 

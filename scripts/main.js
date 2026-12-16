@@ -195,5 +195,5 @@ function switchPage(page) {
         targetPage.classList.add('active');
     }
     
-    currentPage = page;
+    currentPage = 'projects';
 }
