@@ -394,6 +394,14 @@ body {
     font-size: 2.5rem;
     font-weight: bold;
     box-shadow: 0 8px 24px rgba(65, 234, 212, 0.2);
+.profile-photo-img {
+    width: 300px;
+    height: 300px;
+    border-radius: 12px;
+    border: 3px solid var(--light-blue);
+    object-fit: cover;
+    display: block;
+}
 }
 
 .bio-content h2 {
