@@ -56,7 +56,7 @@
       "id": "auto-battleship",
       "title": "Automatic Battleship Game",
       "preview": "projects/auto-battleship/images/",
-      "previewSlide": 1,
+      "previewSlide": 9,
       "hoverVideo": "projects/auto-battleship/videos/demo.mp4",
       "shortDescription": "2.5-DOF automated form of Battleship with stepper motor control and pressure sensing.",
       "fullDescription": "A 2.5 degree-of-freedom automated Battleship game where players input attack coordinates and the machine checks for hits/misses. Built with 1010 aluminum extrusion, stepper motors, GT2 timing belts, and laser-cut game board with 0.2\" holes spaced 0.8\" apart. Controlled via Arduino MKS Base 1.6 running GCode through Matlab, with pressure sensor integration for hit detection. End effector interacts with custom-designed ships. Matlab plots results with real-time hit/miss visualization.",
