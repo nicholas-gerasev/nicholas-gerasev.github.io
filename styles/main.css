@@ -75,7 +75,7 @@ body {
     display: flex;
     justify-content: flex-start;
     gap: 2rem;
-    flex-wrap: wrap;
+    flex-wrap: center;
 }
 
 .nav-btn {
