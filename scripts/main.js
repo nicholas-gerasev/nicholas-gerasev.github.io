@@ -33,7 +33,6 @@ function renderProjects() {
         card.addEventListener('click', () => openModal(project));
         
         const previewSlide = project.previewSlide || 1;
-        const imagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.jpg`;
         const videoPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.mp4`;
         const emoji = getEmoji(project.id);
         
@@ -41,7 +40,7 @@ function renderProjects() {
         
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
-                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
+                <canvas class="project-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;"></canvas>
                 <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
@@ -53,45 +52,52 @@ function renderProjects() {
         
         grid.appendChild(card);
         
-        const imgEl = card.querySelector('.project-image');
+        const canvasEl = card.querySelector('.project-canvas');
         const previewDiv = card.querySelector('.project-preview');
-        
-        // Hide placeholder when image loads
-        imgEl.onload = () => {
-            console.log(`Image loaded: ${project.id}`);
-        };
-        
-        imgEl.onerror = () => {
-            console.log(`Image failed: ${project.id}`);
-        };
         
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
-                console.log(`Video found: ${project.id}`);
                 card.classList.add('has-video');
                 
+                // Extract first frame from video
                 const videoEl = document.createElement('video');
-                videoEl.className = 'project-video';
-                videoEl.muted = true;
-                videoEl.playsinline = true;
+                videoEl.crossOrigin = 'anonymous';
                 videoEl.src = videoPath;
-                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; display: none;';  // Hidden at start
+                videoEl.muted = true;
                 
-                previewDiv.appendChild(videoEl);
+                videoEl.onloadedmetadata = () => {
+                    // Capture first frame to canvas
+                    const ctx = canvasEl.getContext('2d');
+                    canvasEl.width = videoEl.videoWidth;
+                    canvasEl.height = videoEl.videoHeight;
+                    ctx.drawImage(videoEl, 0, 0);
+                    
+                    // Hide emoji
+                    card.querySelector('.placeholder-image').style.display = 'none';
+                };
                 
+                // Create playable video element (hidden, overlaid)
+                const playVideoEl = document.createElement('video');
+                playVideoEl.className = 'project-video';
+                playVideoEl.muted = true;
+                playVideoEl.playsinline = true;
+                playVideoEl.src = videoPath;
+                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; display: none;';
+                
+                previewDiv.appendChild(playVideoEl);
+                
+                // Hover to play
                 card.addEventListener('mouseenter', () => {
-                    console.log(`Hover enter: ${project.id}`);
-                    imgEl.style.display = 'none';
-                    videoEl.style.display = 'block';
-                    videoEl.play();
+                    canvasEl.style.display = 'none';
+                    playVideoEl.style.display = 'block';
+                    playVideoEl.play();
                 });
                 
                 card.addEventListener('mouseleave', () => {
-                    console.log(`Hover leave: ${project.id}`);
-                    videoEl.pause();
-                    videoEl.currentTime = 0;
-                    videoEl.style.display = 'none';
-                    imgEl.style.display = 'block';
+                    playVideoEl.pause();
+                    playVideoEl.currentTime = 0;
+                    playVideoEl.style.display = 'none';
+                    canvasEl.style.display = 'block';
                 });
             }
         });
