@@ -177,9 +177,10 @@ img.style.cssText = `
 
 const video = document.createElement('video');
 video.muted = true;
+video.autoplay = true;  // ← ADD THIS
 video.controls = true;
 video.style.cssText = `
-    width: 100%; height: 100%; object-fit: contain;
+    width: 100%; height: 100%; object-fit: cover;
     border-radius: 8px; display: none;
 `;
 
@@ -193,20 +194,22 @@ video.style.cssText = `
     };
 
     const updateMedia = (counterEl) => {
-        if (media.length > 0) {
-            const item = media[currentImageIndex];
-            if (item.type === 'image') {
-                img.src = item.url;
-                img.style.display = 'block';
-                video.style.display = 'none';
-            } else {
-                video.src = item.url;
-                video.style.display = 'block';
-                img.style.display = 'none';
-            }
+    if (media.length > 0) {
+        const item = media[currentImageIndex];
+        if (item.type === 'image') {
+            img.src = item.url;
+            img.style.display = 'block';
+            video.style.display = 'none';
+            video.pause();  // ← Stop video if switching away
+        } else {
+            video.src = item.url;
+            video.style.display = 'block';
+            img.style.display = 'none';
+            video.play();  // ← Autoplay when shown
         }
-        updateCounter(counterEl);
-    };
+    }
+    updateCounter(counterEl);
+};
 
     const updateArrows = (prevBtn, nextBtn) => {
         if (media.length <= 1) {
