@@ -65,22 +65,18 @@ function renderProjects() {
                 videoEl.muted = true;
                 videoEl.playsinline = true;
                 videoEl.src = videoPath;
-                videoEl.poster = imagePath;  // ← ADD THIS: still frame before playing
-                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 3;';
+                videoEl.poster = imagePath;
+                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3;';  // ← SHOW by default
                 
                 previewDiv.appendChild(videoEl);
                 
                 card.addEventListener('mouseenter', () => {
-                    imgEl.style.display = 'none';
-                    videoEl.style.display = 'block';
                     videoEl.play();
                 });
                 
                 card.addEventListener('mouseleave', () => {
                     videoEl.pause();
                     videoEl.currentTime = 0;
-                    videoEl.style.display = 'none';
-                    imgEl.style.display = 'block';
                 });
             }
         });
