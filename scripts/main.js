@@ -39,7 +39,6 @@ function renderProjects() {
         
         const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
         
-        // Start with just image and emoji (no video element yet)
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: var(--dark-bg); overflow: hidden;">
                 <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onload="this.nextElementSibling.style.display='none'">
@@ -57,10 +56,10 @@ function renderProjects() {
         const imgEl = card.querySelector('.project-image');
         const previewDiv = card.querySelector('.project-preview');
         
-        // Check if video exists, THEN create it
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
-                // Create video element only if it exists
+                card.classList.add('has-video');  // ← ADD THIS CLASS
+                
                 const videoEl = document.createElement('video');
                 videoEl.className = 'project-video';
                 videoEl.muted = true;
@@ -70,7 +69,6 @@ function renderProjects() {
                 
                 previewDiv.appendChild(videoEl);
                 
-                // Add hover listeners ONLY if video exists
                 card.addEventListener('mouseenter', () => {
                     imgEl.style.display = 'none';
                     videoEl.style.display = 'block';
@@ -88,7 +86,6 @@ function renderProjects() {
     });
 }
 
-// Helper function to check if video file exists
 async function checkVideoExists(url) {
     try {
         const response = await fetch(url, { method: 'HEAD' });

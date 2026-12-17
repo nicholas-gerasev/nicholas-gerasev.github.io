@@ -192,11 +192,11 @@ body {
     display: none;
 }
 
-.project-card:hover .project-image {
+.project-card.has-video:hover .project-image {
     display: none;
 }
 
-.project-card:hover .project-video {
+.project-card.has-video:hover .project-video {
     display: block;
 }
 
