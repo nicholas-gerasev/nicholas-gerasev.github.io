@@ -40,9 +40,9 @@ function renderProjects() {
         const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
         
         card.innerHTML = `
-            <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: var(--dark-bg); overflow: hidden;">
-                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onload="this.nextElementSibling.style.display='none'">
-                <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--light-blue) 0%, var(--grey-2) 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
+            <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
+                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
+                <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
                 <h3 class="project-title">${project.title}</h3>
@@ -56,8 +56,18 @@ function renderProjects() {
         const imgEl = card.querySelector('.project-image');
         const previewDiv = card.querySelector('.project-preview');
         
+        // Hide placeholder when image loads
+        imgEl.onload = () => {
+            console.log(`Image loaded: ${project.id}`);
+        };
+        
+        imgEl.onerror = () => {
+            console.log(`Image failed: ${project.id}`);
+        };
+        
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
+                console.log(`Video found: ${project.id}`);
                 card.classList.add('has-video');
                 
                 const videoEl = document.createElement('video');
@@ -65,21 +75,23 @@ function renderProjects() {
                 videoEl.muted = true;
                 videoEl.playsinline = true;
                 videoEl.src = videoPath;
-                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;';  // ← BEHIND image
+                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; display: none;';  // Hidden at start
                 
                 previewDiv.appendChild(videoEl);
                 
-                // Image is z-index: 2, video is z-index: 1
-                // On hover, hide image to reveal video
                 card.addEventListener('mouseenter', () => {
-                    imgEl.style.display = 'none';  // ← Hide image, show video
+                    console.log(`Hover enter: ${project.id}`);
+                    imgEl.style.display = 'none';
+                    videoEl.style.display = 'block';
                     videoEl.play();
                 });
                 
                 card.addEventListener('mouseleave', () => {
+                    console.log(`Hover leave: ${project.id}`);
                     videoEl.pause();
                     videoEl.currentTime = 0;
-                    imgEl.style.display = 'block';  // ← Show image again
+                    videoEl.style.display = 'none';
+                    imgEl.style.display = 'block';
                 });
             }
         });
