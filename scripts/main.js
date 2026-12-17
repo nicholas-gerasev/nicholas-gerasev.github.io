@@ -67,6 +67,8 @@ function renderProjects() {
         <img src="${fullImagePath}" alt="${project.title}" class="project-image" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
         <div class="placeholder-image" style="display: flex; position: absolute; width: 100%; height: 100%; top: 0; left: 0;">${projectEmoji}</div>
     </div>
+                ${videoHTML}
+            </div>
             <div class="project-info">
                 <h3 class="project-title">${project.title}</h3>
                 <p class="project-description">${project.shortDescription || project.title}</p>
