@@ -10,9 +10,10 @@
       "fullDescription": "Market-research-driven solution to precision hole alignment challenges in drilling operations. Double-chuck design mounts after existing drill chuck. Laser positioned inside secondary chuck behind the drill bit creates silhouette projection. Drill bit's shadow automatically sizes the preview based on clamping jaw position. Stainless steel components via powder metallurgy/machining, lightweight plastic parts via injection molding. 6 AA batteries power laser with on/off/brightness control. Minimal setup time and removable design prevents user inconvenience.",
       "skills": [
         "Precision Engineering",
-        "Laser Systems",
-        "Manufacturing",
-        "Product Design"
+        "Manufacturing Strategy",
+	"Material Choice",
+        "Product Design",
+	"GD&T"
       ],
       "order": 1,
       "featured": false
@@ -26,11 +27,12 @@
       "shortDescription": "Production-ready rotary vane pump for 5000-6000 cP aqueous glue at 1-7 atm, 10,000-hour duty.",
       "fullDescription": "Complete tribology-driven design for Elmer's Glue-All production bottling (171 mL/s, 6-nozzle line). Flipped conventional vane pump architecture: internal cam track and integral pivot pins replace centrifugal/spring actuation at low 150 RPM. Split hydrostatic pressure channels reduce mean pin load 95% (152N→6.74N). Relief vane tips equalize slot pressures. 316 stainless investment-cast housing (52% stock savings), ductile compression-molded PEEK vanes, press/slip-fit dowel pins. Delivers 171 mL/s at 150 RPM with 1.06% initial leakage, 0.0026\" pin wear over 10,000 hours. Complete CAD assembly, GD&T drawings, BOM, tribology model included.",
       "skills": [
-        "Tribology",
+        "Tribology/Wear",
+	"Material Choice",
         "Fluid Dynamics",
-        "CAD/3D Design",
-        "Manufacturing Planning",
-        "FEA"
+        "CAD",
+        "Manufacturing Strategy",
+        "GD&T"
       ],
       "order": 2,
       "featured": false
@@ -46,7 +48,6 @@
       "skills": [
         "Electronics",
         "Microcontrollers",
-        "LED/Lighting",
         "Mechanical Design"
       ],
       "order": 3,
@@ -79,7 +80,7 @@
       "fullDescription": "A wireless light-based point-to-point communications device capable of sending 10,000 unique messages by laser. Features horizontal adjustment (±90° servo), vertical adjustment (±22.5° with 50:1 gear ratio), and suction cup mounting. Messages input via 0-9 ABCD *# keypad, transmitted via 5mW laser at 650nm using PWM. Receiver displays messages on I2C 16x2 LCD. Designed entirely in OnShape for rapid iteration and collaboration.",
       "skills": [
         "Electronics",
-        "Arduino",
+        "PWM",
         "Optical Systems",
         "CAD/OnShape"
       ],
@@ -96,7 +97,7 @@
       "fullDescription": "Senior design project: compact VTOL vehicle under 10g weight, <250cm³ virtual box. Final weight: 9.50g. Payload requirement: 2.02g demonstrated capability. Final coaxial helicopter design (after single-rotor prototype analysis) achieved 90.01cm³ volume. Features removable LiPo battery, wireless remote or mobile device control, and robust 3-axis flight control. Completed all planned tests except final obstacle course. Successfully demonstrated payload capability and controlled flight performance. Design balanced 5 optimization criteria: weight, payload, size, control robustness, and mission time.",
       "skills": [
         "Aerodynamics",
-        "Controls",
+        "Simulation",
         "Mechanical Design",
         "Manufacturing",
         "Testing"
@@ -114,7 +115,7 @@
       "fullDescription": "An automated manufacturing project solving the need for safe jewelry storage in machine shops. Designed to fit in most pockets with separate compartments for rings and other small jewelry. Manufactured using ADML (Automated Design and Manufacturing Lab) with CNC milling and robotic assembly. HDPE construction with press-fit assembly. Addressed manufacturability challenges including tool accessibility, vice jaw interference, and tolerance stacking. Reduced manufacturing cycle from 19 to 7 steps through pallet optimization.",
       "skills": [
         "CNC Manufacturing",
-        "CAD/Solidworks",
+        "Fusion CAM",
         "Robotic Assembly",
         "Manufacturing Engineering"
       ],
