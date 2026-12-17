@@ -58,13 +58,14 @@ function renderProjects() {
         
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
-                card.classList.add('has-video');  // ← ADD THIS CLASS
+                card.classList.add('has-video');
                 
                 const videoEl = document.createElement('video');
                 videoEl.className = 'project-video';
                 videoEl.muted = true;
                 videoEl.playsinline = true;
                 videoEl.src = videoPath;
+                videoEl.poster = imagePath;  // ← ADD THIS: still frame before playing
                 videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 3;';
                 
                 previewDiv.appendChild(videoEl);
