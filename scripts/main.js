@@ -33,6 +33,7 @@ function renderProjects() {
         card.addEventListener('click', () => openModal(project));
         
         const previewSlide = project.previewSlide || 1;
+        const imagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.jpg`;
         const videoPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.mp4`;
         const emoji = getEmoji(project.id);
         
@@ -40,7 +41,8 @@ function renderProjects() {
         
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
-                <canvas class="project-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;"></canvas>
+                <canvas class="project-canvas" width="400" height="220" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: none;"></canvas>
+                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
                 <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
@@ -52,31 +54,50 @@ function renderProjects() {
         
         grid.appendChild(card);
         
+        const imgEl = card.querySelector('.project-image');
         const canvasEl = card.querySelector('.project-canvas');
         const previewDiv = card.querySelector('.project-preview');
+        const placeholderEl = card.querySelector('.placeholder-image');
+        
+        // Hide placeholder when image loads
+        imgEl.onload = () => {
+            placeholderEl.style.display = 'none';
+        };
         
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
                 card.classList.add('has-video');
+                console.log(`Video found, capturing frame: ${project.id}`);
                 
-                // Extract first frame from video
-                const videoEl = document.createElement('video');
-                videoEl.crossOrigin = 'anonymous';
-                videoEl.src = videoPath;
-                videoEl.muted = true;
+                // Extract first frame from video to canvas
+                const tempVideo = document.createElement('video');
+                tempVideo.crossOrigin = 'anonymous';
+                tempVideo.src = videoPath;
+                tempVideo.muted = true;
                 
-                videoEl.onloadedmetadata = () => {
-                    // Capture first frame to canvas
-                    const ctx = canvasEl.getContext('2d');
-                    canvasEl.width = videoEl.videoWidth;
-                    canvasEl.height = videoEl.videoHeight;
-                    ctx.drawImage(videoEl, 0, 0);
+                tempVideo.onloadedmetadata = () => {
+                    console.log(`Video loaded: ${project.id}, dimensions: ${tempVideo.videoWidth}x${tempVideo.videoHeight}`);
                     
-                    // Hide emoji
-                    card.querySelector('.placeholder-image').style.display = 'none';
+                    // Set canvas size to match video
+                    const ctx = canvasEl.getContext('2d');
+                    canvasEl.width = tempVideo.videoWidth;
+                    canvasEl.height = tempVideo.videoHeight;
+                    
+                    // Draw first frame
+                    ctx.drawImage(tempVideo, 0, 0);
+                    console.log(`Frame captured to canvas: ${project.id}`);
+                    
+                    // Show canvas, hide image
+                    canvasEl.style.display = 'block';
+                    imgEl.style.display = 'none';
+                    placeholderEl.style.display = 'none';
                 };
                 
-                // Create playable video element (hidden, overlaid)
+                tempVideo.onerror = () => {
+                    console.log(`Video load failed: ${project.id}, using image fallback`);
+                };
+                
+                // Create playable video element
                 const playVideoEl = document.createElement('video');
                 playVideoEl.className = 'project-video';
                 playVideoEl.muted = true;
