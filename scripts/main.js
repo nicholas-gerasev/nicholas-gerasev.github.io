@@ -33,6 +33,7 @@ function renderProjects() {
         card.addEventListener('click', () => openModal(project));
         
         const previewSlide = project.previewSlide || 1;
+        const gifPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.gif`;
         const imagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.jpg`;
         const videoPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.mp4`;
         const emoji = getEmoji(project.id);
@@ -41,8 +42,8 @@ function renderProjects() {
         
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
-                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
-                <video class="project-video-still" muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10; display: none;"></video>
+                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 10;" alt="preview">
+                <video class="project-video-still" muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 10; display: none;"></video>
                 <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
@@ -59,6 +60,12 @@ function renderProjects() {
         const previewDiv = card.querySelector('.project-preview');
         const placeholderEl = card.querySelector('.placeholder-image');
         
+        // Try GIF first, then JPG
+        imgEl.onerror = () => {
+            imgEl.src = imagePath;
+        };
+        imgEl.src = gifPath;
+        
         imgEl.onload = () => {
             placeholderEl.style.display = 'none';
         };
@@ -67,27 +74,23 @@ function renderProjects() {
             if (exists) {
                 card.classList.add('has-video');
                 
-                // Set up still frame video (paused at 0:00)
                 stillVideoEl.src = videoPath;
                 stillVideoEl.currentTime = 0;
                 
-                // Show still video when it's ready
                 stillVideoEl.onloadedmetadata = () => {
                     imgEl.style.display = 'none';
                     stillVideoEl.style.display = 'block';
                 };
                 
-                // Create playable video for hover
                 const playVideoEl = document.createElement('video');
                 playVideoEl.className = 'project-video';
                 playVideoEl.muted = true;
                 playVideoEl.playsinline = true;
                 playVideoEl.src = videoPath;
-                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 15; display: none;';
+                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 15; display: none;';
                 
                 previewDiv.appendChild(playVideoEl);
                 
-                // Hover to play
                 card.addEventListener('mouseenter', () => {
                     stillVideoEl.style.display = 'none';
                     playVideoEl.style.display = 'block';
@@ -104,16 +107,6 @@ function renderProjects() {
         });
     });
 }
-
-async function checkVideoExists(url) {
-    try {
-        const response = await fetch(url, { method: 'HEAD' });
-        return response.ok;
-    } catch (e) {
-        return false;
-    }
-}
-
 function getEmoji(id) {
     const map = {
         'point-to-point': '📡',
@@ -167,19 +160,19 @@ function openModal(project) {
         justify-content: center;
     `;
 
-    const img = document.createElement('img');
-    img.style.cssText = `
-        width: 100%; height: 100%; object-fit: cover;
-        border-radius: 8px;
-    `;
+const img = document.createElement('img');
+img.style.cssText = `
+    width: 100%; height: 100%; object-fit: contain;
+    border-radius: 8px;
+`;
 
-    const video = document.createElement('video');
-    video.muted = true;
-    video.controls = true;
-    video.style.cssText = `
-        width: 100%; height: 100%; object-fit: cover;
-        border-radius: 8px; display: none;
-    `;
+const video = document.createElement('video');
+video.muted = true;
+video.controls = true;
+video.style.cssText = `
+    width: 100%; height: 100%; object-fit: contain;
+    border-radius: 8px; display: none;
+`;
 
     let media = [];
     let currentImageIndex = 0;
