@@ -41,8 +41,8 @@ function renderProjects() {
         
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
-                <canvas class="project-canvas" width="400" height="220" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: none;"></canvas>
                 <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
+                <video class="project-video-still" muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10; display: none;"></video>
                 <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
@@ -55,11 +55,10 @@ function renderProjects() {
         grid.appendChild(card);
         
         const imgEl = card.querySelector('.project-image');
-        const canvasEl = card.querySelector('.project-canvas');
+        const stillVideoEl = card.querySelector('.project-video-still');
         const previewDiv = card.querySelector('.project-preview');
         const placeholderEl = card.querySelector('.placeholder-image');
         
-        // Hide placeholder when image loads
         imgEl.onload = () => {
             placeholderEl.style.display = 'none';
         };
@@ -67,49 +66,30 @@ function renderProjects() {
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
                 card.classList.add('has-video');
-                console.log(`Video found, capturing frame: ${project.id}`);
                 
-                // Extract first frame from video to canvas
-                const tempVideo = document.createElement('video');
-                tempVideo.crossOrigin = 'anonymous';
-                tempVideo.src = videoPath;
-                tempVideo.muted = true;
+                // Set up still frame video (paused at 0:00)
+                stillVideoEl.src = videoPath;
+                stillVideoEl.currentTime = 0;
                 
-                tempVideo.onloadedmetadata = () => {
-                    console.log(`Video loaded: ${project.id}, dimensions: ${tempVideo.videoWidth}x${tempVideo.videoHeight}`);
-                    
-                    // Set canvas size to match video
-                    const ctx = canvasEl.getContext('2d');
-                    canvasEl.width = tempVideo.videoWidth;
-                    canvasEl.height = tempVideo.videoHeight;
-                    
-                    // Draw first frame
-                    ctx.drawImage(tempVideo, 0, 0);
-                    console.log(`Frame captured to canvas: ${project.id}`);
-                    
-                    // Show canvas, hide image
-                    canvasEl.style.display = 'block';
+                // Show still video when it's ready
+                stillVideoEl.onloadedmetadata = () => {
                     imgEl.style.display = 'none';
-                    placeholderEl.style.display = 'none';
+                    stillVideoEl.style.display = 'block';
                 };
                 
-                tempVideo.onerror = () => {
-                    console.log(`Video load failed: ${project.id}, using image fallback`);
-                };
-                
-                // Create playable video element
+                // Create playable video for hover
                 const playVideoEl = document.createElement('video');
                 playVideoEl.className = 'project-video';
                 playVideoEl.muted = true;
                 playVideoEl.playsinline = true;
                 playVideoEl.src = videoPath;
-                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; display: none;';
+                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 15; display: none;';
                 
                 previewDiv.appendChild(playVideoEl);
                 
                 // Hover to play
                 card.addEventListener('mouseenter', () => {
-                    canvasEl.style.display = 'none';
+                    stillVideoEl.style.display = 'none';
                     playVideoEl.style.display = 'block';
                     playVideoEl.play();
                 });
@@ -118,7 +98,7 @@ function renderProjects() {
                     playVideoEl.pause();
                     playVideoEl.currentTime = 0;
                     playVideoEl.style.display = 'none';
-                    canvasEl.style.display = 'block';
+                    stillVideoEl.style.display = 'block';
                 });
             }
         });
