@@ -58,15 +58,17 @@ function renderProjects() {
         const previewSlideNum = project.previewSlide || 1;
         const imageFolderPath = project.preview;
         const previewImagePath = `${imageFolderPath}${previewSlideNum}.jpg`;
+        
+        // Use full GitHub raw URL for images
+        const fullImagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${previewImagePath}`;
 
         // Get project emoji
         const projectEmoji = getProjectEmoji(project.id);
 
         card.innerHTML = `
-    <div class="project-preview">
-        <img src="${fullImagePath}" alt="${project.title}" class="project-image" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-        <div class="placeholder-image" style="display: flex; position: absolute; width: 100%; height: 100%; top: 0; left: 0;">${projectEmoji}</div>
-    </div>
+            <div class="project-preview">
+                <img src="${fullImagePath}" alt="${project.title}" class="project-image" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+                <div class="placeholder-image" style="display: flex; position: absolute; width: 100%; height: 100%; top: 0; left: 0;">${projectEmoji}</div>
                 ${videoHTML}
             </div>
             <div class="project-info">
@@ -165,195 +167,3 @@ function openProjectDetail(project) {
     // RIGHT ARROW
     const nextBtn = document.createElement('button');
     nextBtn.innerHTML = '❯';
-    nextBtn.style.cssText = `
-        position: absolute;
-        right: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(65, 234, 212, 0.8);
-        border: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: #0a0e14;
-        font-weight: bold;
-        transition: all 0.3s ease;
-        z-index: 10;
-    `;
-    nextBtn.addEventListener('mouseover', () => nextBtn.style.background = 'rgba(65, 234, 212, 1)');
-    nextBtn.addEventListener('mouseout', () => nextBtn.style.background = 'rgba(65, 234, 212, 0.8)');
-    imageContainer.appendChild(nextBtn);
-
-    // IMAGE COUNTER
-    const counter = document.createElement('div');
-    counter.style.cssText = `
-        position: absolute;
-        bottom: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.7);
-        color: #41ead4;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        font-size: 0.9rem;
-        font-weight: 600;
-    `;
-    counter.textContent = 'Loading...';
-    imageContainer.appendChild(counter);
-
-    content.appendChild(imageContainer);
-
-    // DESCRIPTION
-    const description = document.createElement('p');
-    description.className = 'modal-description';
-    description.textContent = project.fullDescription || project.shortDescription;
-    content.appendChild(description);
-
-    // SKILLS
-    const skillsLabel = document.createElement('h3');
-    skillsLabel.className = 'modal-skills-label';
-    skillsLabel.textContent = 'Skills & Technologies';
-    content.appendChild(skillsLabel);
-
-    const skillsDiv = document.createElement('div');
-    skillsDiv.className = 'modal-skills';
-    project.skills.forEach(skill => {
-        const skillTag = document.createElement('span');
-        skillTag.className = 'skill';
-        skillTag.textContent = skill;
-        skillsDiv.appendChild(skillTag);
-    });
-    content.appendChild(skillsDiv);
-
-    modal.appendChild(content);
-    document.body.appendChild(modal);
-
-    // AUTO-LOAD IMAGES FROM FOLDER
-    let media = [];
-    let currentImageIndex = 0;
-
-async function loadMediaFromFolder() {
-    const imageFolderPath = project.preview;
-    
-    const mediaItems = [];
-    
-    // Only try to load actual images (1.jpg, 2.jpg, etc)
-    // Don't add videos to this array
-    for (let i = 1; i <= 5; i++) {
-        mediaItems.push({
-            type: 'image',
-            src: `${imageFolderPath}${i}.jpg`,
-            number: i
-        });
-    }
-    
-    media = mediaItems;
-    updateMedia();
-}
-    const updateMedia = () => {
-        if (media.length > 0) {
-            const item = media[currentImageIndex];
-            
-            if (item.type === 'image') {
-                image.style.display = 'block';
-                image.src = item.src;
-                
-                // Hide any video
-                let video = imageContainer.querySelector('video');
-                if (video) video.style.display = 'none';
-            } else if (item.type === 'video') {
-                image.style.display = 'none';
-                
-                // Create or update video
-                let video = imageContainer.querySelector('video');
-                if (!video) {
-                    video = document.createElement('video');
-                    video.style.cssText = `
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                        border-radius: 8px;
-                    `;
-                    video.muted = true;
-                    video.autoplay = true;
-                    video.loop = true;
-                    video.controls = true;
-                    imageContainer.insertBefore(video, imageContainer.firstChild);
-                }
-                
-                video.src = item.src;
-                video.style.display = 'block';
-                video.play();
-            }
-            
-            counter.textContent = `${currentImageIndex + 1} / ${media.length}`;
-        }
-        
-        // Show arrows only if more than 1 item
-        prevBtn.style.display = media.length > 1 ? 'flex' : 'none';
-        nextBtn.style.display = media.length > 1 ? 'flex' : 'none';
-    };
-
-    prevBtn.addEventListener('click', () => {
-        if (media.length > 0) {
-            currentImageIndex = (currentImageIndex - 1 + media.length) % media.length;
-            updateMedia();
-        }
-    });
-
-    nextBtn.addEventListener('click', () => {
-        if (media.length > 0) {
-            currentImageIndex = (currentImageIndex + 1) % media.length;
-            updateMedia();
-        }
-    });
-
-    loadMediaFromFolder();
-
-    // Close on outside click
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.remove();
-    });
-
-    // Close on Escape
-    const closeOnEscape = (e) => {
-        if (e.key === 'Escape') {
-            modal.remove();
-            document.removeEventListener('keydown', closeOnEscape);
-        }
-    };
-    document.addEventListener('keydown', closeOnEscape);
-}
-
-// Navigation setup
-function setupNavigation() {
-    const navBtns = document.querySelectorAll('.nav-btn');
-    
-    navBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const page = btn.getAttribute('data-page');
-            
-            // Update active button
-            navBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            // Switch page
-            switchPage(page);
-        });
-    });
-}
-
-// Switch pages
-function switchPage(page) {
-    // Hide all pages
-    const pages = document.querySelectorAll('.page');
-    pages.forEach(p => p.classList.remove('active'));
-    
-    // Show selected page
-    const selectedPage = document.getElementById(`${page}-page`);
-    if (selectedPage) {
-        selectedPage.classList.add('active');
-    }
-}
