@@ -39,11 +39,11 @@ function renderProjects() {
         
         const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
         
+        // Start with just image and emoji (no video element yet)
         card.innerHTML = `
-            <div class="project-preview">
-                <img src="${imagePath}" class="project-image" style="width:100%; height:100%; object-fit:cover;" onload="this.nextElementSibling.nextElementSibling.style.display='none'">
-                <video class="project-video" muted playsinline style="width:100%; height:100%; object-fit:cover; display:none;"></video>
-                <div class="placeholder-image">${emoji}</div>
+            <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: var(--dark-bg); overflow: hidden;">
+                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onload="this.nextElementSibling.style.display='none'">
+                <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--light-blue) 0%, var(--grey-2) 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
                 <h3 class="project-title">${project.title}</h3>
@@ -54,16 +54,23 @@ function renderProjects() {
         
         grid.appendChild(card);
         
-        // CHECK IF PREVIEW IS VIDEO OR IMAGE
         const imgEl = card.querySelector('.project-image');
-        const videoEl = card.querySelector('.project-video');
-        const placeholderEl = card.querySelector('.placeholder-image');
+        const previewDiv = card.querySelector('.project-preview');
         
-        // Try to detect if video exists
+        // Check if video exists, THEN create it
         checkVideoExists(videoPath).then(exists => {
             if (exists) {
+                // Create video element only if it exists
+                const videoEl = document.createElement('video');
+                videoEl.className = 'project-video';
+                videoEl.muted = true;
+                videoEl.playsinline = true;
                 videoEl.src = videoPath;
+                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: none; z-index: 3;';
                 
+                previewDiv.appendChild(videoEl);
+                
+                // Add hover listeners ONLY if video exists
                 card.addEventListener('mouseenter', () => {
                     imgEl.style.display = 'none';
                     videoEl.style.display = 'block';
@@ -77,7 +84,6 @@ function renderProjects() {
                     imgEl.style.display = 'block';
                 });
             }
-            // If no video, do nothing on hover - image stays visible
         });
     });
 }
