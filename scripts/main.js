@@ -303,51 +303,62 @@ function openModal(project) {
         }
     });
 
-    // Load both images and videos
-    const loadMedia = async () => {
-        const imageFolderPath = `projects/${project.id}/images/`;
-        
-        // Check for images (1-10)
-        for (let i = 1; i <= 10; i++) {
-            const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
-            try {
-                const response = await fetch(url, { method: 'HEAD' });
-                if (response.ok) {
-                    media.push({ type: 'image', url });
-                }
-            } catch (e) {}
-        }
+// Load images and videos
+const loadMedia = async () => {
+    const imageFolderPath = `projects/${project.id}/images/`;
+    
+    // Check for JPG images (1-10)
+    for (let i = 1; i <= 10; i++) {
+        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
+        try {
+            const response = await fetch(url, { method: 'HEAD' });
+            if (response.ok) {
+                media.push({ type: 'image', url });
+            }
+        } catch (e) {}
+    }
 
-        // Check for videos (1-10)
-        for (let i = 1; i <= 10; i++) {
-            const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.mp4`;
-            try {
-                const response = await fetch(url, { method: 'HEAD' });
-                if (response.ok) {
-                    media.push({ type: 'video', url });
-                }
-            } catch (e) {}
-        }
+    // Check for GIF images (1-10)
+    for (let i = 1; i <= 10; i++) {
+        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.gif`;
+        try {
+            const response = await fetch(url, { method: 'HEAD' });
+            if (response.ok) {
+                media.push({ type: 'image', url });
+            }
+        } catch (e) {}
+    }
 
-        // Sort by number extracted from URL
-        media.sort((a, b) => {
-            const aNum = parseInt(a.url.match(/\/(\d+)\.(jpg|mp4)/)[1]);
-            const bNum = parseInt(b.url.match(/\/(\d+)\.(jpg|mp4)/)[1]);
-            return aNum - bNum;
-        });
+    // Check for videos (1-10)
+    for (let i = 1; i <= 10; i++) {
+        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.mp4`;
+        try {
+            const response = await fetch(url, { method: 'HEAD' });
+            if (response.ok) {
+                media.push({ type: 'video', url });
+            }
+        } catch (e) {}
+    }
 
-        if (media.length > 0) {
-            updateMedia(counter);
-        } else {
-            img.style.display = 'none';
-            video.style.display = 'none';
-            bubbleContainer.style.background = '#546a76';
-            bubbleContainer.style.display = 'flex';
-            bubbleContainer.textContent = getEmoji(project.id);
-            bubbleContainer.style.fontSize = '4rem';
-        }
-        updateArrows(prevBtn, nextBtn);
-    };
+    // Sort by number extracted from URL
+    media.sort((a, b) => {
+        const aNum = parseInt(a.url.match(/\/(\d+)\.(jpg|gif|mp4)/)[1]);
+        const bNum = parseInt(b.url.match(/\/(\d+)\.(jpg|gif|mp4)/)[1]);
+        return aNum - bNum;
+    });
+
+    if (media.length > 0) {
+        updateMedia(counter);
+    } else {
+        img.style.display = 'none';
+        video.style.display = 'none';
+        bubbleContainer.style.background = '#546a76';
+        bubbleContainer.style.display = 'flex';
+        bubbleContainer.textContent = getEmoji(project.id);
+        bubbleContainer.style.fontSize = '4rem';
+    }
+    updateArrows(prevBtn, nextBtn);
+};
 
     loadMedia();
 }
