@@ -82,60 +82,47 @@ function openModal(project) {
     `;
 
     const close = document.createElement('button');
-    close.innerHTML = '✕';
-    close.style.cssText = `
-        position: absolute; top: 1rem; right: 1rem;
-        background: #41ead4; border: none; width: 40px; height: 40px;
-        border-radius: 50%; font-size: 1.5rem; cursor: pointer; color: #0a0e14;
-        font-weight: bold;
-    `;
-    close.onclick = () => modal.remove();
-    content.appendChild(close);
+close.innerHTML = '✕';
+close.style.cssText = `
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; width: 40px; height: 40px;
+    font-size: 2rem; cursor: pointer; color: #88a0a8;
+    font-weight: bold; transition: all 0.3s ease;
+`;
+close.addEventListener('mouseover', () => close.style.color = '#41ead4');
+close.addEventListener('mouseout', () => close.style.color = '#88a0a8');
+close.onclick = () => modal.remove();
+content.appendChild(close);
 
-    const title = document.createElement('h2');
-    title.textContent = project.title;
-    title.style.cssText = `color: #41ead4; font-size: 2rem; margin-bottom: 1.5rem;`;
-    content.appendChild(title);
+// ... later in image bubble section:
 
-    // IMAGE BUBBLE CONTAINER
-    const bubbleContainer = document.createElement('div');
-    bubbleContainer.style.cssText = `
-        position: relative; width: 100%; height: 400px;
-        display: flex; align-items: center; justify-content: center;
-        margin-bottom: 2rem;
-    `;
+// LEFT ARROW (no bubble)
+const prevBtn = document.createElement('button');
+prevBtn.innerHTML = '❮';
+prevBtn.style.cssText = `
+    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+    background: none; border: none;
+    font-size: 2.5rem; cursor: pointer; color: #88a0a8;
+    font-weight: bold; transition: all 0.3s ease; z-index: 10;
+    padding: 0; width: auto; height: auto;
+`;
+prevBtn.addEventListener('mouseover', () => prevBtn.style.color = '#41ead4');
+prevBtn.addEventListener('mouseout', () => prevBtn.style.color = '#88a0a8');
+bubbleContainer.appendChild(prevBtn);
 
-    const img = document.createElement('img');
-    img.style.cssText = `width: 100%; height: 100%; object-fit: cover; border-radius: 8px;`;
-    bubbleContainer.appendChild(img);
-
-    // LEFT ARROW (on bubble)
-    const prevBtn = document.createElement('button');
-    prevBtn.innerHTML = '❮';
-    prevBtn.style.cssText = `
-        position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-        background: rgba(65, 234, 212, 0.8); border: none;
-        width: 40px; height: 40px; border-radius: 50%;
-        font-size: 1.5rem; cursor: pointer; color: #0a0e14;
-        font-weight: bold; transition: all 0.3s ease; z-index: 10;
-    `;
-    prevBtn.addEventListener('mouseover', () => prevBtn.style.background = 'rgba(65, 234, 212, 1)');
-    prevBtn.addEventListener('mouseout', () => prevBtn.style.background = 'rgba(65, 234, 212, 0.8)');
-    bubbleContainer.appendChild(prevBtn);
-
-    // RIGHT ARROW (on bubble)
-    const nextBtn = document.createElement('button');
-    nextBtn.innerHTML = '❯';
-    nextBtn.style.cssText = `
-        position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-        background: rgba(65, 234, 212, 0.8); border: none;
-        width: 40px; height: 40px; border-radius: 50%;
-        font-size: 1.5rem; cursor: pointer; color: #0a0e14;
-        font-weight: bold; transition: all 0.3s ease; z-index: 10;
-    `;
-    nextBtn.addEventListener('mouseover', () => nextBtn.style.background = 'rgba(65, 234, 212, 1)');
-    nextBtn.addEventListener('mouseout', () => nextBtn.style.background = 'rgba(65, 234, 212, 0.8)');
-    bubbleContainer.appendChild(nextBtn);
+// RIGHT ARROW (no bubble)
+const nextBtn = document.createElement('button');
+nextBtn.innerHTML = '❯';
+nextBtn.style.cssText = `
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    background: none; border: none;
+    font-size: 2.5rem; cursor: pointer; color: #88a0a8;
+    font-weight: bold; transition: all 0.3s ease; z-index: 10;
+    padding: 0; width: auto; height: auto;
+`;
+nextBtn.addEventListener('mouseover', () => nextBtn.style.color = '#41ead4');
+nextBtn.addEventListener('mouseout', () => nextBtn.style.color = '#88a0a8');
+bubbleContainer.appendChild(nextBtn);
 
     // COUNTER (on bubble)
     const counter = document.createElement('div');
@@ -179,16 +166,29 @@ function openModal(project) {
 
     // Load available images
     async function loadImages() {
-        for (let i = 1; i <= 5; i++) {
-            images.push(`https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`);
-        }
+    // Check which images actually exist (1-10)
+    for (let i = 1; i <= 10; i++) {
+        const imagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
         
-        if (images.length === 0) {
-            images = [`https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}1.jpg`];
+        try {
+            // Check if image exists with HEAD request
+            const response = await fetch(imagePath, { method: 'HEAD' });
+            if (response.ok) {
+                images.push(imagePath);
+            }
+        } catch (error) {
+            // Image doesn't exist, skip it
         }
-        
-        updateImage();
     }
+    
+    // If no images found, use the preview image
+    if (images.length === 0) {
+        const previewPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}preview.jpg`;
+        images.push(previewPath);
+    }
+    
+    updateImage();
+}
 
     function updateImage() {
         if (images.length > 0) {
