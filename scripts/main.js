@@ -2,6 +2,7 @@ let projects = [];
 let currentPage = 'bio';
 
 document.addEventListener('DOMContentLoaded', () => {
+    console.log('Page loaded, initializing...');
     loadProjects();
     setupNavigation();
 });
@@ -13,7 +14,7 @@ async function loadProjects() {
         projects = data.projects.sort((a, b) => a.order - b.order);
         renderProjects();
     } catch (error) {
-        console.error('Error:', error);
+        console.error('Error loading projects:', error);
         document.getElementById('projects-grid').innerHTML = '<p style="color: #41ead4;">Error loading projects</p>';
     }
 }
@@ -119,113 +120,3 @@ function openModal(project) {
     // LOAD IMAGES
     const loadImages = async () => {
         const imageFolderPath = `projects/${project.id}/images/`;
-        for (let i = 1; i <= 10; i++) {
-            const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
-            try {
-                const response = await fetch(url, { method: 'HEAD' });
-                if (response.ok) {
-                    images.push(url);
-                }
-            } catch (e) {}
-        }
-        
-        // Fallback to preview.jpg if no numbered images
-        if (images.length === 0) {
-            const previewUrl = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}preview.jpg`;
-            try {
-                const response = await fetch(previewUrl, { method: 'HEAD' });
-                if (response.ok) images.push(previewUrl);
-            } catch (e) {}
-        }
-
-        // Update display
-        if (images.length > 0) {
-            img.src = images[0];
-            img.style.display = 'block';
-        } else {
-            img.style.display = 'none';
-            bubbleContainer.style.background = '#546a76';
-            bubbleContainer.style.display = 'flex';
-            bubbleContainer.textContent = getEmoji(project.id);
-            bubbleContainer.style.fontSize = '4rem';
-        }
-        updateCounter();
-        updateArrows();
-    };
-
-    const updateImage = () => {
-        if (images.length > 0) {
-            img.src = images[currentImageIndex];
-        }
-        updateCounter();
-    };
-
-    const updateCounter = () => {
-        if (counter) {
-            counter.textContent = images.length > 0 ? `${currentImageIndex + 1} / ${images.length}` : '';
-        }
-    };
-
-    const updateArrows = () => {
-        if (images.length <= 1) {
-            prevBtn.style.display = 'none';
-            nextBtn.style.display = 'none';
-        } else {
-            prevBtn.style.display = 'block';
-            nextBtn.style.display = 'block';
-        }
-    };
-
-    bubbleContainer.appendChild(img);
-
-    // LEFT ARROW
-    const prevBtn = document.createElement('button');
-    prevBtn.innerHTML = '❮';
-    prevBtn.style.cssText = `
-        position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-        background: none; border: none;
-        font-size: 2.5rem; cursor: pointer; color: #88a0a8;
-        font-weight: bold; transition: all 0.3s ease; z-index: 10;
-        padding: 0; width: auto; height: auto;
-    `;
-    prevBtn.addEventListener('mouseover', () => prevBtn.style.color = '#41ead4');
-    prevBtn.addEventListener('mouseout', () => prevBtn.style.color = '#88a0a8');
-    prevBtn.addEventListener('click', () => {
-        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-        updateImage();
-    });
-    bubbleContainer.appendChild(prevBtn);
-
-    // RIGHT ARROW
-    const nextBtn = document.createElement('button');
-    nextBtn.innerHTML = '❯';
-    nextBtn.style.cssText = `
-        position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
-        background: none; border: none;
-        font-size: 2.5rem; cursor: pointer; color: #88a0a8;
-        font-weight: bold; transition: all 0.3s ease; z-index: 10;
-        padding: 0; width: auto; height: auto;
-    `;
-    nextBtn.addEventListener('mouseover', () => nextBtn.style.color = '#41ead4');
-    nextBtn.addEventListener('mouseout', () => nextBtn.style.color = '#88a0a8');
-    nextBtn.addEventListener('click', () => {
-        currentImageIndex = (currentImageIndex + 1) % images.length;
-        updateImage();
-    });
-    bubbleContainer.appendChild(nextBtn);
-
-    // COUNTER
-    const counter = document.createElement('div');
-    counter.style.cssText = `
-        position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.7); color: #88a0a8;
-        padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.9rem;
-    `;
-    bubbleContainer.appendChild(counter);
-
-    content.appendChild(bubbleContainer);
-
-    // DESCRIPTION
-    const desc = document.createElement('p');
-    desc.textContent = project.fullDescription;
-    desc.style.cssText = `color: #88a0a8; line-height
