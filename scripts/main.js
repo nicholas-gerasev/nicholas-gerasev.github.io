@@ -41,7 +41,7 @@ function renderProjects() {
         
         card.innerHTML = `
             <div class="project-preview">
-                <img src="${imagePath}" class="project-image" style="width:100%; height:100%; object-fit:cover;">
+                <img src="${imagePath}" class="project-image" style="width:100%; height:100%; object-fit:cover;" onload="this.nextElementSibling.nextElementSibling.style.display='none'">
                 <video class="project-video" muted playsinline style="width:100%; height:100%; object-fit:cover; display:none;"></video>
                 <div class="placeholder-image">${emoji}</div>
             </div>
@@ -57,6 +57,7 @@ function renderProjects() {
         // CHECK IF PREVIEW IS VIDEO OR IMAGE
         const imgEl = card.querySelector('.project-image');
         const videoEl = card.querySelector('.project-video');
+        const placeholderEl = card.querySelector('.placeholder-image');
         
         // Try to detect if video exists
         checkVideoExists(videoPath).then(exists => {
@@ -75,10 +76,8 @@ function renderProjects() {
                     videoEl.style.display = 'none';
                     imgEl.style.display = 'block';
                 });
-            } else {
-                // It's just an image, hide video element
-                videoEl.style.display = 'none';
             }
+            // If no video, do nothing on hover - image stays visible
         });
     });
 }
