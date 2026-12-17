@@ -1,169 +1,101 @@
-// Global state
 let projects = [];
 let currentPage = 'bio';
 
-// Initialize
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () = {
     loadProjects();
     setupNavigation();
-    generatePlaceholders();
 });
 
-// Generate placeholder images
-function generatePlaceholders() {
-    const profilePlaceholder = document.getElementById('profilePlaceholder');
-    if (profilePlaceholder) {
-        profilePlaceholder.innerHTML = '👨‍💼';
-    }
-}
-
-// Load projects from JSON
 async function loadProjects() {
     try {
-        const response = await fetch('data/projects.json');
+        const response = await fetch('dataprojects.json');
         const data = await response.json();
-        projects = data.projects.sort((a, b) => a.order - b.order);
+        projects = data.projects.sort((a, b) = a.order - b.order);
         renderProjects();
     } catch (error) {
-        console.error('Error loading projects:', error);
-        document.getElementById('projects-grid').innerHTML = 
-            '<div style="color: #41ead4; padding: 2rem; grid-column: 1/-1; text-align: center;"><p>⚠️ Unable to load projects. Please check data/projects.json</p></div>';
+        console.error('Error', error);
+        document.getElementById('projects-grid').innerHTML = 'p style=color #41ead4;Error loading projectsp';
     }
 }
 
-// Render projects to grid
 function renderProjects() {
     const grid = document.getElementById('projects-grid');
+    if (!grid) return;
     grid.innerHTML = '';
 
-    projects.forEach(project => {
+    projects.forEach(project = {
         const card = document.createElement('div');
         card.className = 'project-card';
         
-        // Build skills HTML (max 4)
-        const skillsHTML = project.skills
-            .slice(0, 4)
-            .map(skill => `<span class="skill">${skill}</span>`)
-            .join('');
-
-        // Check for hover video
-        const hasVideo = project.hoverVideo && project.hoverVideo !== '';
-        const videoHTML = hasVideo 
-            ? `<video class="project-video" muted playsinline autoplay loop>
-                 <source src="${project.hoverVideo}" type="video/mp4">
-               </video>`
-            : '';
-
-        // Get preview slide number
-        const previewSlideNum = project.previewSlide || 1;
-        const imageFolderPath = project.preview;
-        const previewImagePath = `${imageFolderPath}${previewSlideNum}.jpg`;
+        const skillsHTML = project.skills.slice(0, 4).map(skill = `span class=skill${skill}span`).join('');
         
-        // Use full GitHub raw URL for images
-        const fullImagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${previewImagePath}`;
-
-        // Get project emoji
-        const projectEmoji = getProjectEmoji(project.id);
+        const previewSlide = project.previewSlide  1;
+        const imagePath = `httpsraw.githubusercontent.comnicholas-gerasevnicholas-gerasev.github.iomain${project.preview}${previewSlide}.jpg`;
+        
+        const emoji = getEmoji(project.id);
 
         card.innerHTML = `
-            <div class="project-preview">
-                <img src="${fullImagePath}" alt="${project.title}" class="project-image" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                <div class="placeholder-image" style="display: flex; position: absolute; width: 100%; height: 100%; top: 0; left: 0;">${projectEmoji}</div>
-                ${videoHTML}
-            </div>
-            <div class="project-info">
-                <h3 class="project-title">${project.title}</h3>
-                <p class="project-description">${project.shortDescription || project.title}</p>
-                <div class="skills">
-                    ${skillsHTML}
-                </div>
-            </div>
+            div class=project-preview
+                img src=${imagePath} class=project-image onload=this.nextElementSibling.style.display='none' onerror=this.style.display='none'
+                div class=placeholder-image style=displayflex; positionabsolute; width100%; height100%; top0; left0;${emoji}div
+            div
+            div class=project-info
+                h3 class=project-title${project.title}h3
+                p class=project-description${project.shortDescription}p
+                div class=skills${skillsHTML}div
+            div
         `;
 
-        card.addEventListener('click', () => openProjectDetail(project));
+        card.addEventListener('click', () = openModal(project));
         grid.appendChild(card);
     });
 }
 
-// Get emoji for project
-function getProjectEmoji(projectId) {
-    const emojiMap = {
-        'point-to-point': '📡',
-        'auto-battleship': '🎮',
-        'bling-box': '💎',
-        'minecraft-redstone': '🧱',
-        'mini-vtol': '🚁',
-        'drillouette': '🔧',
-        'elmers-pump': '🔄'
+function getEmoji(id) {
+    const map = {
+        'point-to-point' '📡',
+        'auto-battleship' '🎮',
+        'bling-box' '💎',
+        'minecraft-redstone' '🧱',
+        'mini-vtol' '🚁',
+        'drillouette' '🔧',
+        'elmers-pump' '🔄'
     };
-    return emojiMap[projectId] || '⚙️';
+    return map[id]  '⚙️';
 }
 
-// Open project detail modal
-function openProjectDetail(project) {
+function openModal(project) {
     const modal = document.createElement('div');
-    modal.className = 'project-modal';
+    modal.style.cssText = `
+        position fixed; top 0; left 0; right 0; bottom 0;
+        background rgba(0,0,0,0.95); display flex;
+        align-items center; justify-content center;
+        z-index 1000; padding 2rem;
+    `;
 
     const content = document.createElement('div');
-    content.className = 'modal-content';
+    content.style.cssText = `
+        background linear-gradient(135deg, #2E3036 0%, #546a76 100%);
+        border-radius 12px; padding 3rem; max-width 800px;
+        width 100%; border 2px solid #41ead4;
+        position relative; max-height 90vh; overflow-y auto;
+    `;
 
-    const closeBtn = document.createElement('button');
-    closeBtn.className = 'modal-close';
-    closeBtn.innerHTML = '✕';
-    closeBtn.addEventListener('click', () => modal.remove());
-    content.appendChild(closeBtn);
+    const close = document.createElement('button');
+    close.innerHTML = '✕';
+    close.style.cssText = `
+        position absolute; top 1rem; right 1rem;
+        background #41ead4; border none; width 40px; height 40px;
+        border-radius 50%; font-size 1.5rem; cursor pointer; color #0a0e14;
+    `;
+    close.onclick = () = modal.remove();
+    content.appendChild(close);
 
     const title = document.createElement('h2');
     title.textContent = project.title;
+    title.style.cssText = `color #41ead4; font-size 2rem; margin-bottom 1.5rem;`;
     content.appendChild(title);
 
-    // IMAGE GALLERY CONTAINER
-    const imageContainer = document.createElement('div');
-    imageContainer.style.cssText = `
-        position: relative;
-        width: 100%;
-        height: 400px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 2rem;
-    `;
-
-    // Main image
-    const image = document.createElement('img');
-    image.className = 'modal-image';
-    image.alt = project.title;
-    image.onerror = function() {
-        this.style.background = 'linear-gradient(135deg, #41ead4 0%, #546a76 100%)';
-        this.innerHTML = getProjectEmoji(project.id);
-        this.style.fontSize = '80px';
-    };
-    imageContainer.appendChild(image);
-
-    // LEFT ARROW
-    const prevBtn = document.createElement('button');
-    prevBtn.innerHTML = '❮';
-    prevBtn.style.cssText = `
-        position: absolute;
-        left: 10px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(65, 234, 212, 0.8);
-        border: none;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: #0a0e14;
-        font-weight: bold;
-        transition: all 0.3s ease;
-        z-index: 10;
-    `;
-    prevBtn.addEventListener('mouseover', () => prevBtn.style.background = 'rgba(65, 234, 212, 1)');
-    prevBtn.addEventListener('mouseout', () => prevBtn.style.background = 'rgba(65, 234, 212, 0.8)');
-    imageContainer.appendChild(prevBtn);
-
-    // RIGHT ARROW
-    const nextBtn = document.createElement('button');
-    nextBtn.innerHTML = '❯';
+    const img = document.createElement('img');
+    img.src = `httpsraw.githubusercontent.comnicholas-gerasevnicholas-gerasev.github.iomain${project.preview}1.jpg`;
+    img.style.cssText = `width 100%; height
