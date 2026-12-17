@@ -233,27 +233,17 @@ function openProjectDetail(project) {
     let media = [];
     let currentImageIndex = 0;
 
-   async function loadMediaFromFolder() {
+async function loadMediaFromFolder() {
     const imageFolderPath = project.preview;
-    const videoFolderPath = project.preview.replace('/images/', '/videos/');
     
     const mediaItems = [];
     
-    // Just try to load numbered files directly (don't check with HEAD first)
+    // Only try to load actual images (1.jpg, 2.jpg, etc)
+    // Don't add videos to this array
     for (let i = 1; i <= 5; i++) {
-        // Try JPG first
-        const jpgPath = `${imageFolderPath}${i}.jpg`;
         mediaItems.push({
             type: 'image',
-            src: jpgPath,
-            number: i
-        });
-        
-        // Try MP4 video
-        const mp4Path = `${videoFolderPath}${i}.mp4`;
-        mediaItems.push({
-            type: 'video',
-            src: mp4Path,
+            src: `${imageFolderPath}${i}.jpg`,
             number: i
         });
     }
