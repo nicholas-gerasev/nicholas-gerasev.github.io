@@ -73,7 +73,7 @@ body {
 /* Navigation Tabs */
 .nav-tabs {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 2rem;
     flex-wrap: wrap;
 }
