@@ -146,7 +146,7 @@ function openModal(project) {
             img.style.display = 'none';
             bubbleContainer.style.background = '#546a76';
             bubbleContainer.style.display = 'flex';
-            bubbleContainer.textContent = getEmoji(project);
+            bubbleContainer.textContent = getEmoji(project.id);
             bubbleContainer.style.fontSize = '4rem';
         }
         updateCounter();
@@ -190,10 +190,10 @@ function openModal(project) {
     `;
     prevBtn.addEventListener('mouseover', () => prevBtn.style.color = '#41ead4');
     prevBtn.addEventListener('mouseout', () => prevBtn.style.color = '#88a0a8');
-    prevBtn.onclick = () => {
+    prevBtn.addEventListener('click', () => {
         currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
         updateImage();
-    };
+    });
     bubbleContainer.appendChild(prevBtn);
 
     // RIGHT ARROW
@@ -208,10 +208,10 @@ function openModal(project) {
     `;
     nextBtn.addEventListener('mouseover', () => nextBtn.style.color = '#41ead4');
     nextBtn.addEventListener('mouseout', () => nextBtn.style.color = '#88a0a8');
-    nextBtn.onclick = () => {
+    nextBtn.addEventListener('click', () => {
         currentImageIndex = (currentImageIndex + 1) % images.length;
         updateImage();
-    };
+    });
     bubbleContainer.appendChild(nextBtn);
 
     // COUNTER
@@ -228,85 +228,4 @@ function openModal(project) {
     // DESCRIPTION
     const desc = document.createElement('p');
     desc.textContent = project.fullDescription;
-    desc.style.cssText = `color: #88a0a8; line-height: 1.6; margin-bottom: 1rem;`;
-    content.appendChild(desc);
-
-    // SKILLS
-    const skillsContainer = document.createElement('div');
-    skillsContainer.style.cssText = `margin-top: 1rem;`;
-    project.skills.forEach(skill => {
-        const tag = document.createElement('span');
-        tag.textContent = skill;
-        tag.style.cssText = `
-            display: inline-block; background: #546a76; color: #41ead4;
-            padding: 0.5rem 1rem; margin: 0.25rem; border-radius: 4px;
-            font-size: 0.85rem;
-        `;
-        skillsContainer.appendChild(tag);
-    });
-    content.appendChild(skillsContainer);
-
-    modal.appendChild(content);
-    document.body.appendChild(modal);
-
-    // CLOSE ON ESC OR OUTSIDE CLICK
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.remove();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') modal.remove();
-    });
-
-    loadImages();
-}
-
-    function updateImage() {
-        if (images.length > 0) {
-            img.src = images[currentImageIndex];
-            counter.textContent = `${currentImageIndex + 1} / ${images.length}`;
-        }
-        
-        // Hide arrows if only 1 image
-        prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
-        nextBtn.style.display = images.length > 1 ? 'flex' : 'none';
-    }
-
-    prevBtn.addEventListener('click', () => {
-        if (images.length > 0) {
-            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-            updateImage();
-        }
-    });
-
-    nextBtn.addEventListener('click', () => {
-        if (images.length > 0) {
-            currentImageIndex = (currentImageIndex + 1) % images.length;
-            updateImage();
-        }
-    });
-
-    loadImages();
-
-    // Close on outside click
-    modal.addEventListener('click', e => e.target === modal && modal.remove());
-    
-    // Close on Escape
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') modal.remove();
-    });
-}
-
-function setupNavigation() {
-    const btns = document.querySelectorAll('.nav-btn');
-    btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const page = btn.getAttribute('data-page');
-            btns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(p => p.classList.remove('active'));
-            document.getElementById(`${page}-page`).classList.add('active');
-        });
-    });
-}
+    desc.style.cssText = `color: #88a0a8; line-height
