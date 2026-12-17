@@ -243,7 +243,7 @@ function openProjectDetail(project) {
         const mediaItems = [];
         
         // Try to load numbered images and videos (1-20)
-        for (let i = 1; i <= 20; i++) {
+        for (let i = 1; i <= 5; i++) {
             // Try image formats
             for (const ext of imageExtensions) {
                 const imagePath = `${imageFolderPath}${i}.${ext}`;
