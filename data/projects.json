@@ -39,7 +39,7 @@
       "id": "minecraft-redstone",
       "title": "Minecraft Redstone (Lutron Award Winner)",
       "preview": "projects/minecraft-redstone/images/",
-      "previewSlide": 1,
+      "previewSlide": 6,
       "hoverVideo": "projects/minecraft-redstone/videos/demo.mp4",
       "shortDescription": "Won Lutron Lighting Competition - real-world Minecraft redstone with modular lamp and piston components.",
       "fullDescription": "Multidisciplinary project (ME, CS, EE) that won the Lutron Lighting Competition. Translated Minecraft redstone mechanics into physical components. Features a modular lamp with yellow-orange warm light filter and removable XT60 connectors, plus a servo-driven piston block. Lamp uses lever/torch switches to complete circuits. Piston uses microcontroller voltage sensing to control servo rotation. Split power system allows independent control of two inputs and two outputs (light and motion). Fully modular and expandable design philosophy.",
