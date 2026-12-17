@@ -173,24 +173,41 @@ function openModal(project) {
         border-radius: 8px;
     `;
 
-    let images = [];
+    const video = document.createElement('video');
+    video.muted = true;
+    video.controls = true;
+    video.style.cssText = `
+        width: 100%; height: 100%; object-fit: cover;
+        border-radius: 8px; display: none;
+    `;
+
+    let media = [];
     let currentImageIndex = 0;
 
     const updateCounter = (counterEl) => {
         if (counterEl) {
-            counterEl.textContent = images.length > 0 ? `${currentImageIndex + 1} / ${images.length}` : '';
+            counterEl.textContent = media.length > 0 ? `${currentImageIndex + 1} / ${media.length}` : '';
         }
     };
 
-    const updateImage = (counterEl) => {
-        if (images.length > 0) {
-            img.src = images[currentImageIndex];
+    const updateMedia = (counterEl) => {
+        if (media.length > 0) {
+            const item = media[currentImageIndex];
+            if (item.type === 'image') {
+                img.src = item.url;
+                img.style.display = 'block';
+                video.style.display = 'none';
+            } else {
+                video.src = item.url;
+                video.style.display = 'block';
+                img.style.display = 'none';
+            }
         }
         updateCounter(counterEl);
     };
 
     const updateArrows = (prevBtn, nextBtn) => {
-        if (images.length <= 1) {
+        if (media.length <= 1) {
             prevBtn.style.display = 'none';
             nextBtn.style.display = 'none';
         } else {
@@ -200,6 +217,7 @@ function openModal(project) {
     };
 
     bubbleContainer.appendChild(img);
+    bubbleContainer.appendChild(video);
 
     const prevBtn = document.createElement('button');
     prevBtn.innerHTML = '❮';
@@ -236,16 +254,16 @@ function openModal(project) {
     bubbleContainer.appendChild(counter);
 
     prevBtn.addEventListener('click', () => {
-        if (images.length > 0) {
-            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-            updateImage(counter);
+        if (media.length > 0) {
+            currentImageIndex = (currentImageIndex - 1 + media.length) % media.length;
+            updateMedia(counter);
         }
     });
 
     nextBtn.addEventListener('click', () => {
-        if (images.length > 0) {
-            currentImageIndex = (currentImageIndex + 1) % images.length;
-            updateImage(counter);
+        if (media.length > 0) {
+            currentImageIndex = (currentImageIndex + 1) % media.length;
+            updateMedia(counter);
         }
     });
 
@@ -285,49 +303,53 @@ function openModal(project) {
         }
     });
 
-    // Load images
-    const loadImages = async () => {
+    // Load both images and videos
+    const loadMedia = async () => {
         const imageFolderPath = `projects/${project.id}/images/`;
+        
+        // Check for images (1-10)
         for (let i = 1; i <= 10; i++) {
             const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
             try {
                 const response = await fetch(url, { method: 'HEAD' });
                 if (response.ok) {
-                    images.push(url);
+                    media.push({ type: 'image', url });
                 }
-            } catch (e) {
-                // Skip if not found
-            }
-        }
-        
-        if (images.length === 0) {
-            const previewUrl = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}preview.jpg`;
-            try {
-                const response = await fetch(previewUrl, { method: 'HEAD' });
-                if (response.ok) {
-                    images.push(previewUrl);
-                }
-            } catch (e) {
-                // Skip
-            }
+            } catch (e) {}
         }
 
-        if (images.length > 0) {
-            img.src = images[0];
-            img.style.display = 'block';
+        // Check for videos (1-10)
+        for (let i = 1; i <= 10; i++) {
+            const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.mp4`;
+            try {
+                const response = await fetch(url, { method: 'HEAD' });
+                if (response.ok) {
+                    media.push({ type: 'video', url });
+                }
+            } catch (e) {}
+        }
+
+        // Sort by number extracted from URL
+        media.sort((a, b) => {
+            const aNum = parseInt(a.url.match(/\/(\d+)\.(jpg|mp4)/)[1]);
+            const bNum = parseInt(b.url.match(/\/(\d+)\.(jpg|mp4)/)[1]);
+            return aNum - bNum;
+        });
+
+        if (media.length > 0) {
+            updateMedia(counter);
         } else {
             img.style.display = 'none';
+            video.style.display = 'none';
             bubbleContainer.style.background = '#546a76';
             bubbleContainer.style.display = 'flex';
             bubbleContainer.textContent = getEmoji(project.id);
             bubbleContainer.style.fontSize = '4rem';
         }
-        
-        updateCounter(counter);
         updateArrows(prevBtn, nextBtn);
     };
 
-    loadImages();
+    loadMedia();
 }
 
 function setupNavigation() {
