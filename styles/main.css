@@ -73,9 +73,9 @@ body {
 /* Navigation Tabs */
 .nav-tabs {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 2rem;
-    flex-wrap: center;
+    flex-wrap: wrap;
 }
 
 .nav-btn {
