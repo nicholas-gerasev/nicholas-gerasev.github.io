@@ -65,18 +65,21 @@ function renderProjects() {
                 videoEl.muted = true;
                 videoEl.playsinline = true;
                 videoEl.src = videoPath;
-                videoEl.poster = imagePath;
-                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3;';  // ← SHOW by default
+                videoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;';  // ← BEHIND image
                 
                 previewDiv.appendChild(videoEl);
                 
+                // Image is z-index: 2, video is z-index: 1
+                // On hover, hide image to reveal video
                 card.addEventListener('mouseenter', () => {
+                    imgEl.style.display = 'none';  // ← Hide image, show video
                     videoEl.play();
                 });
                 
                 card.addEventListener('mouseleave', () => {
                     videoEl.pause();
                     videoEl.currentTime = 0;
+                    imgEl.style.display = 'block';  // ← Show image again
                 });
             }
         });
