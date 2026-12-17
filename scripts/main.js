@@ -233,70 +233,34 @@ function openProjectDetail(project) {
     let media = [];
     let currentImageIndex = 0;
 
-    async function loadMediaFromFolder() {
-        const imageFolderPath = project.preview;
-        const videoFolderPath = project.preview.replace('/images/', '/videos/');
+   async function loadMediaFromFolder() {
+    const imageFolderPath = project.preview;
+    const videoFolderPath = project.preview.replace('/images/', '/videos/');
+    
+    const mediaItems = [];
+    
+    // Just try to load numbered files directly (don't check with HEAD first)
+    for (let i = 1; i <= 5; i++) {
+        // Try JPG first
+        const jpgPath = `${imageFolderPath}${i}.jpg`;
+        mediaItems.push({
+            type: 'image',
+            src: jpgPath,
+            number: i
+        });
         
-        const imageExtensions = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
-        const videoExtensions = ['mp4', 'webm', 'MP4', 'WEBM'];
-        
-        const mediaItems = [];
-        
-        // Try to load numbered images and videos (1-20)
-        for (let i = 1; i <= 5; i++) {
-            // Try image formats
-            for (const ext of imageExtensions) {
-                const imagePath = `${imageFolderPath}${i}.${ext}`;
-                try {
-                    const response = await fetch(imagePath, { method: 'HEAD' });
-                    if (response.ok) {
-                        mediaItems.push({
-                            type: 'image',
-                            src: imagePath,
-                            number: i
-                        });
-                        break;
-                    }
-                } catch (e) {
-                    // Continue
-                }
-            }
-            
-            // Try video formats
-            for (const ext of videoExtensions) {
-                const videoPath = `${videoFolderPath}${i}.${ext}`;
-                try {
-                    const response = await fetch(videoPath, { method: 'HEAD' });
-                    if (response.ok) {
-                        mediaItems.push({
-                            type: 'video',
-                            src: videoPath,
-                            number: i
-                        });
-                        break;
-                    }
-                } catch (e) {
-                    // Continue
-                }
-            }
-        }
-        
-        // Sort by number
-        mediaItems.sort((a, b) => a.number - b.number);
-        
-        // Fallback to preview
-        if (mediaItems.length === 0) {
-            mediaItems.push({
-                type: 'image',
-                src: `${imageFolderPath}preview.jpg`,
-                number: 0
-            });
-        }
-        
-        media = mediaItems;
-        updateMedia();
+        // Try MP4 video
+        const mp4Path = `${videoFolderPath}${i}.mp4`;
+        mediaItems.push({
+            type: 'video',
+            src: mp4Path,
+            number: i
+        });
     }
-
+    
+    media = mediaItems;
+    updateMedia();
+}
     const updateMedia = () => {
         if (media.length > 0) {
             const item = media[currentImageIndex];
