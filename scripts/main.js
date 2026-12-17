@@ -41,9 +41,9 @@ function renderProjects() {
         const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
         
         card.innerHTML = `
-            <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
-                <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 10;" alt="preview">
-                <video class="project-video-still" muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 10; display: none;"></video>
+            <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <img src="${gifPath}" class="project-image" style="max-width: 100%; max-height: 100%; object-fit: contain; z-index: 10;" alt="preview">
+                <video class="project-video-still" muted playsinline style="max-width: 100%; max-height: 100%; object-fit: contain; z-index: 10; display: none;"></video>
                 <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
             </div>
             <div class="project-info">
@@ -60,11 +60,9 @@ function renderProjects() {
         const previewDiv = card.querySelector('.project-preview');
         const placeholderEl = card.querySelector('.placeholder-image');
         
-        // Try GIF first, then JPG
         imgEl.onerror = () => {
             imgEl.src = imagePath;
         };
-        imgEl.src = gifPath;
         
         imgEl.onload = () => {
             placeholderEl.style.display = 'none';
@@ -87,7 +85,7 @@ function renderProjects() {
                 playVideoEl.muted = true;
                 playVideoEl.playsinline = true;
                 playVideoEl.src = videoPath;
-                playVideoEl.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; z-index: 15; display: none;';
+                playVideoEl.style.cssText = 'max-width: 100%; max-height: 100%; object-fit: contain; z-index: 15; display: none; border-radius: 8px;';
                 
                 previewDiv.appendChild(playVideoEl);
                 
@@ -107,6 +105,25 @@ function renderProjects() {
         });
     });
 }
+
+async function checkVideoExists(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD' });
+        return response.ok;
+    } catch (e) {
+        return false;
+    }
+}
+
+async function checkVideoExists(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD' });
+        return response.ok;
+    } catch (e) {
+        return false;
+    }
+}
+
 function getEmoji(id) {
     const map = {
         'point-to-point': '📡',
@@ -162,7 +179,7 @@ function openModal(project) {
 
 const img = document.createElement('img');
 img.style.cssText = `
-    width: 100%; height: 100%; object-fit: contain;
+    max-width: 100%; max-height: 100%; object-fit: contain;
     border-radius: 8px;
 `;
 
@@ -170,7 +187,7 @@ const video = document.createElement('video');
 video.muted = true;
 video.controls = true;
 video.style.cssText = `
-    width: 100%; height: 100%; object-fit: contain;
+    max-width: 100%; max-height: 100%; object-fit: contain;
     border-radius: 8px; display: none;
 `;
 
