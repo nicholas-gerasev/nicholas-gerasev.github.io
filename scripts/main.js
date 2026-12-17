@@ -25,23 +25,25 @@ async function loadProjects() {
 function renderProjects() {
     const grid = document.getElementById('projects-grid');
     if (!grid) return;
+    
     grid.innerHTML = '';
-
     projects.forEach(project => {
         const card = document.createElement('div');
         card.className = 'project-card';
-        
-        const skillsHTML = project.skills.slice(0, 4).map(skill => `<span class="skill">${skill}</span>`).join('');
+        card.addEventListener('click', () => openModal(project));
         
         const previewSlide = project.previewSlide || 1;
         const imagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.jpg`;
-        
+        const videoPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.mp4`;
         const emoji = getEmoji(project.id);
-
+        
+        const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
+        
         card.innerHTML = `
             <div class="project-preview">
-                <img src="${imagePath}" class="project-image" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
-                <div class="placeholder-image" style="display:flex; position:absolute; width:100%; height:100%; top:0; left:0;">${emoji}</div>
+                <img src="${imagePath}" class="project-image" style="width:100%; height:100%; object-fit:cover;">
+                <video class="project-video" muted playsinline style="width:100%; height:100%; object-fit:cover; display:none;"></video>
+                <div class="placeholder-image">${emoji}</div>
             </div>
             <div class="project-info">
                 <h3 class="project-title">${project.title}</h3>
@@ -49,10 +51,46 @@ function renderProjects() {
                 <div class="skills">${skillsHTML}</div>
             </div>
         `;
-
-        card.addEventListener('click', () => openModal(project));
+        
         grid.appendChild(card);
+        
+        // CHECK IF PREVIEW IS VIDEO OR IMAGE
+        const imgEl = card.querySelector('.project-image');
+        const videoEl = card.querySelector('.project-video');
+        
+        // Try to detect if video exists
+        checkVideoExists(videoPath).then(exists => {
+            if (exists) {
+                videoEl.src = videoPath;
+                
+                card.addEventListener('mouseenter', () => {
+                    imgEl.style.display = 'none';
+                    videoEl.style.display = 'block';
+                    videoEl.play();
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    videoEl.pause();
+                    videoEl.currentTime = 0;
+                    videoEl.style.display = 'none';
+                    imgEl.style.display = 'block';
+                });
+            } else {
+                // It's just an image, hide video element
+                videoEl.style.display = 'none';
+            }
+        });
     });
+}
+
+// Helper function to check if video file exists
+async function checkVideoExists(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD' });
+        return response.ok;
+    } catch (e) {
+        return false;
+    }
 }
 
 function getEmoji(id) {
