@@ -24,8 +24,8 @@
       "preview": "projects/elmers-pump/images/",
       "previewSlide": 1,
       "hoverVideo": "projects/elmers-pump/videos/demo.mp4",
-      "shortDescription": "Production-ready rotary vane pump for 5000-6000 cP aqueous glue at 1-7 atm, 10,000-hour duty.",
-      "fullDescription": "Complete tribology-driven design for Elmer's Glue-All production bottling (171 mL/s, 6-nozzle line). Flipped conventional vane pump architecture: internal cam track and integral pivot pins replace centrifugal/spring actuation at low 150 RPM. Split hydrostatic pressure channels reduce mean pin load 95% (152N→6.74N). Relief vane tips equalize slot pressures. 316 stainless investment-cast housing (52% stock savings), ductile compression-molded PEEK vanes, press/slip-fit dowel pins. Delivers 171 mL/s at 150 RPM with 1.06% initial leakage, 0.0026\" pin wear over 10,000 hours. Complete CAD assembly, GD&T drawings, BOM, tribology model included.",
+      "shortDescription": "Technical stack for viscous glue rotary vane pump with 6atm pressure differential and 10,000hr, 100% duty cycle",
+      "fullDescription": "Tribology-driven design for Elmer's Glue-All production bottling (171 mL/s, 6-nozzle line). Flipped conventional vane pump architecture: internal cam track and integral pivot pins replace centrifugal/spring actuation at low 150 RPM. Split hydrostatic pressure channels reduce mean pin load 95% (152N→6.74N). Relief vane tips equalize slot pressures. 316 stainless investment-cast housing (52% stock savings), ductile compression-molded PEEK vanes, press/slip-fit dowel pins. Delivers 171 mL/s at 150 RPM with 1.06% initial leakage, 0.0026\" pin wear over 10,000 hours. Includes Fluid calculations, CAD assembly, GD&T manufacturing drawings, BOM, and Manufacturing method analysis.",
       "skills": [
         "Tribology/Wear",
 	"Material Choice",
@@ -43,7 +43,7 @@
       "preview": "projects/minecraft-redstone/images/",
       "previewSlide": 1,
       "hoverVideo": "projects/minecraft-redstone/videos/demo.mp4",
-      "shortDescription": "Won Lutron Lighting Competition - real-world Minecraft redstone with modular lamp and piston components.",
+      "shortDescription": "1st Place Project for Lutron Lighting Competition - physical system mirroring game logic with modular lamp, piston, lever and torch.",
       "fullDescription": "Multidisciplinary project (ME, CS, EE) that won the Lutron Lighting Competition. Translated Minecraft redstone mechanics into physical components. Features a modular lamp with yellow-orange warm light filter and removable XT60 connectors, plus a servo-driven piston block. Lamp uses lever/torch switches to complete circuits. Piston uses microcontroller voltage sensing to control servo rotation. Split power system allows independent control of two inputs and two outputs (light and motion). Fully modular and expandable design philosophy.",
       "skills": [
         "Electronics",
