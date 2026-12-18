@@ -257,6 +257,11 @@ video.style.cssText = `
         padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.9rem;
     `;
     bubbleContainer.appendChild(counter);
+    const previewSlide = project.previewSlide || 1;
+    const coverImagePath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.jpg`;
+    img.src = coverImagePath;
+    updateCounter(counter);
+
 
     prevBtn.addEventListener('click', () => {
         if (media.length > 0) {
@@ -312,40 +317,25 @@ video.style.cssText = `
 const loadMedia = async () => {
     const imageFolderPath = `projects/${project.id}/images/`;
     
-    // Check for JPG images (1-10)
-    for (let i = 1; i <= 10; i++) {
-        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.jpg`;
+    const checkUrl = async (url, type) => {
         try {
             const response = await fetch(url, { method: 'HEAD' });
-            if (response.ok) {
-                media.push({ type: 'image', url });
-            }
+            if (response.ok) return { type, url };
         } catch (e) {}
-    }
+        return null;
+    };
 
-    // Check for GIF images (1-10)
+    const promises = [];
+    
     for (let i = 1; i <= 10; i++) {
-        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.gif`;
-        try {
-            const response = await fetch(url, { method: 'HEAD' });
-            if (response.ok) {
-                media.push({ type: 'image', url });
-            }
-        } catch (e) {}
+        promises.push(checkUrl(`${imageFolderPath}${i}.jpg`, 'image'));
+        promises.push(checkUrl(`${imageFolderPath}${i}.gif`, 'image'));
+        promises.push(checkUrl(`${imageFolderPath}${i}.mp4`, 'video'));
     }
 
-    // Check for videos (1-10)
-    for (let i = 1; i <= 10; i++) {
-        const url = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${imageFolderPath}${i}.mp4`;
-        try {
-            const response = await fetch(url, { method: 'HEAD' });
-            if (response.ok) {
-                media.push({ type: 'video', url });
-            }
-        } catch (e) {}
-    }
+    const results = await Promise.all(promises);
+    media = results.filter(r => r !== null);
 
-    // Sort by number extracted from URL
     media.sort((a, b) => {
         const aNum = parseInt(a.url.match(/\/(\d+)\.(jpg|gif|mp4)/)[1]);
         const bNum = parseInt(b.url.match(/\/(\d+)\.(jpg|gif|mp4)/)[1]);
