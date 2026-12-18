@@ -327,7 +327,7 @@ const loadMedia = async () => {
 
     const promises = [];
     
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 15; i++) {
         promises.push(checkUrl(`${imageFolderPath}${i}.jpg`, 'image'));
         promises.push(checkUrl(`${imageFolderPath}${i}.gif`, 'image'));
         promises.push(checkUrl(`${imageFolderPath}${i}.mp4`, 'video'));
