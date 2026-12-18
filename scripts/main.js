@@ -53,7 +53,7 @@ function renderProjects() {
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
                 <img src="${imagePath}" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10;" alt="preview">
                 <video class="project-video-still" muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 10; display: none;"></video>
-                <div class="placeholder-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #41ead4 0%, #546a76 100%); display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.7); font-size: 3rem; font-weight: bold; z-index: 1;">${emoji}</div>
+                <div class="placeholder-image" style="...display: none;..."></div>
             </div>
             <div class="project-info">
                 <h3 class="project-title">${project.title}</h3>
@@ -343,20 +343,14 @@ const loadMedia = async () => {
     });
 
     if (media.length > 0) {
-        updateMedia(counter);
-    } else {
-        img.style.display = 'none';
-        video.style.display = 'none';
-        bubbleContainer.style.background = '#546a76';
-        bubbleContainer.style.display = 'flex';
-        bubbleContainer.textContent = getEmoji(project.id);
-        bubbleContainer.style.fontSize = '4rem';
+    updateMedia(counter);
     }
+
     updateArrows(prevBtn, nextBtn);
-};
+    };
 
     loadMedia();
-}
+    }
 
 function setupNavigation() {
     const btns = document.querySelectorAll('.nav-btn');
