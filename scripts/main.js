@@ -47,7 +47,7 @@ function renderProjects() {
         const videoPath = `https://raw.githubusercontent.com/nicholas-gerasev/nicholas-gerasev.github.io/main/${project.preview}${previewSlide}.mp4`;
         const emoji = getEmoji(project.id);
         
-        const skillsHTML = project.skills.slice(0, 4).map(s => `<span class="skill">${s}</span>`).join('');
+        const skillsHTML = project.skills.slice(0, 6).map(s => `<span class="skill">${s}</span>`).join('');
         
         card.innerHTML = `
             <div class="project-preview" style="position: relative; width: 100%; height: 220px; background: #0a0e14; overflow: hidden;">
